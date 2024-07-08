@@ -185,9 +185,10 @@ namespace WindowsApplication1
          * 2.39 added support for EBP, added ExtractAsync method, add support for hmacsha2, fixed issue with sending multiple g2s messages in 1 script
          * 2.40 updated latest egm api, added pass on failure logic to the g2s message store test type, updated matrix web service 
          * 2.41 added asyncrhonous pad send via script file
+         * 2.42 added to github
         */
         #endregion
-        private const string TSR_Version = "2.41";  
+        private const string TSR_Version = "2.42";  
         // Create warning sound object
         public SoundPlayer[] warningSound = new SoundPlayer[4];
         // Declare Excel Application object to compiler will recognize it
