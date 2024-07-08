@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<all checkBoxState="Checked">
+  <class name="g2s:bonus" checkBoxState="Checked">
+    <pair request="g2s:commitBonus" response="g2s:commitBonusAck" checkBoxState="Checked" />
+    <pair request="igtEBG:getSeePays" response="igtEBG:seePays" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:cabinet" checkBoxState="Checked">
+    <pair request="GtkMR:masterResetStatus" response="GtkMR:masterResetStatusAck" checkBoxState="Checked" />
+    <pair request="gtk:masterResetStatus" response="gtk:masterResetStatusAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:central" checkBoxState="Checked">
+    <pair request="g2s:getCentralOutcome" response="g2s:centralOutcome" checkBoxState="Checked" />
+    <pair request="g2s:commitOutcome" response="g2s:commitOutcomeAck" checkBoxState="Checked" />
+    <pair request="gtk:getCentralOutcome" response="gtk:centralOutcome" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:coinAcceptor" checkBoxState="Checked">
+    <pair request="gtk:acceptedCoin" response="gtk:acceptedCoinAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:commConfig" checkBoxState="Checked">
+    <pair request="g2s:commHostList" response="g2s:commHostListAck" checkBoxState="Checked" />
+    <pair request="g2s:commChangeStatus" response="g2s:commChangeStatusAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:communications" checkBoxState="Checked">
+    <pair request="g2s:commsOnLine" response="g2s:commsOnLineAck" checkBoxState="Checked" />
+    <pair request="g2s:commsDisabled" response="g2s:commsDisabledAck" checkBoxState="Checked" />
+    <pair request="g2s:commsClosing" response="g2s:commsClosingAck" checkBoxState="Checked" />
+    <pair request="g2s:commsStatus" response="g2s:getDescriptor" checkBoxState="Checked" />
+    <pair request="g2s:descriptorList" response="g2s:setKeepAlive" checkBoxState="Checked" />
+    <pair request="g2s:getMcastKeyUpdate" response="g2s:mcastKeyUpdate" checkBoxState="Checked" />
+    <pair request="g2s:keepAlive" response="g2s:keepAliveAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:download" checkBoxState="Checked">
+    <pair request="g2s:packageStatus" response="g2s:packageStatusAck" checkBoxState="Checked" />
+    <pair request="g2s:scriptStatus" response="g2s:scriptStatusAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:eventHandler" checkBoxState="Checked">
+    <pair request="g2s:eventReport" response="g2s:eventAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:gat" checkBoxState="Checked">
+    <pair request="g2s:verificationResult" response="g2s:verificationResultAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:handpay" checkBoxState="Checked">
+    <pair request="g2s:handpayRequest" response="g2s:handpayAck" checkBoxState="Checked" />
+    <pair request="g2s:keyedOff" response="g2s:keyedOffAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:idReader" checkBoxState="Checked">
+    <pair request="g2s:getIdValidation" response="g2s:setIdValidation" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:meters" checkBoxState="Checked">
+    <pair request="g2s:meterInfo" response="g2s:meterInfoAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2sMP:mystery" checkBoxState="Checked">
+    <pair request="g2sMP:mysteryCommit" response="g2sMP:mysteryCommitAck" checkBoxState="Checked" />
+	<pair request="g2sMP:gameResult" response="g2sMP:gameResultAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:noteAcceptor" checkBoxState="Checked">
+    <pair request="gtk:commitNote" response="gtk:commitNoteAck" checkBoxState="Checked" />
+    <pair request="gtk:redeemNote" response="gtk:authorizeNote" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:optionConfig" checkBoxState="Checked">
+    <pair request="g2s:optionList" response="g2s:optionListAck" checkBoxState="Checked" />
+    <pair request="g2s:optionChangeStatus" response="g2s:optionChangeStatusAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:player" checkBoxState="Checked">
+    <pair request="g2s:getCountdownOverride" response="g2s:setCountdownOverride" checkBoxState="Checked" />
+    <pair request="g2s:playerSessionStart" response="g2s:playerSessionStartAck" checkBoxState="Checked" />
+    <pair request="g2s:playerSessionEnd" response="g2s:playerSessionEndAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:progressive" checkBoxState="Checked">
+    <pair request="g2s:progressiveHit" response="g2s:setProgressiveWin" checkBoxState="Checked" />
+    <pair request="g2s:progressiveCommit" response="g2s:progressiveCommitAck" checkBoxState="Checked" />
+    <pair request="g2s:getProgressiveHostInfo" response="g2s:progressiveHostInfo" checkBoxState="Checked" />
+  </class>
+  <class name="g2s:voucher" checkBoxState="Unchecked">
+    <pair request="g2s:getValidationData" response="g2s:validationData" checkBoxState="Unchecked" />
+    <pair request="g2s:issueVoucher" response="g2s:issueVoucherAck" checkBoxState="Unchecked" />
+    <pair request="g2s:redeemVoucher" response="g2s:authorizeVoucher" checkBoxState="Unchecked" />
+    <pair request="g2s:commitVoucher" response="g2s:commitVoucherAck" checkBoxState="Unchecked" />
+  </class>
+  <class name="g2s:wat" checkBoxState="Checked">
+    <pair request="g2s:getWatAccounts" response="g2s:watAccountList" checkBoxState="Checked" />
+    <pair request="g2s:getWatBalance" response="g2s:watBalance" checkBoxState="Checked" />
+    <pair request="g2s:initiateTransfer" response="g2s:authorizeTransfer" checkBoxState="Checked" />
+    <pair request="g2s:commitTransfer" response="g2s:commitTransferAck" checkBoxState="Checked" />
+    <pair request="g2s:getKeyPair" response="g2s:keyPair" checkBoxState="Checked" />
+  </class>
+  <class name="igtMediaDisplay:mediaDisplay" checkBoxState="Checked">
+    <pair request="tALC:hostContentInstructionResult" response="g2sHCI:hostContentInstructionResultAck" checkBoxState="Checked" />
+  </class>
+  <class name="igtLicensing:licensing" checkBoxState="Checked">
+    <pair request="igtLicensing:getLicense" response="igtLicensing:licenseResponse" checkBoxState="Checked" />
+    <pair request="igtLicensing:releaseLicense" response="igtLicensing:releaseLicenseAck" checkBoxState="Checked" />
+    <pair request="igtLicensing:queryLicenseAvailability" response="igtLicensing:licenseAvailability" checkBoxState="Checked" />
+    <pair request="igtLicensing:licenseHeartbeat" response="igtLicensing:licenseHeartbeatAck" checkBoxState="Checked" />
+    <pair request="igtLicensing:getSecurityData" response="igtLicensing:securityData" checkBoxState="Checked" />
+    <pair request="igtLicensing:getLicensingConfig" response="igtLicensing:licensingConfig" checkBoxState="Checked" />
+  </class>
+  <class name="igtLicensingSecurityData:igtLicensingSecurityData" checkBoxState="Checked">
+    <pair request="igtLicensingSecurityData:getLicensePayload" response="igtLicensingSecurityData:licenseResponsePayload" checkBoxState="Checked" />
+    <pair request="igtLicensingSecurityData:getLicensingConfigPayload" response="igtLicensingSecurityData:licensingConfigPayload" checkBoxState="Checked" />
+    <pair request="igtLicensingSecurityData:getSecurityDataPayload" response="igtLicensingSecurityData:securityDataPayload" checkBoxState="Checked" />
+    <pair request="igtLicensingSecurityData:licenseHeartbeatPayload" response="igtLicensingSecurityData:licenseHeartbeatAckPayload" checkBoxState="Checked" />
+  </class>
+  <class name="igtPC:playerContext" checkBoxState="Checked">
+    <pair request="igtPC:requestApplicationData" response="igtPC:applicationData" checkBoxState="Checked" />
+    <pair request="igtPC:createPlayerId" response="igtPC:createPlayerIdStatus" checkBoxState="Checked" />
+    <pair request="igtPC:checkoutPlayerContext" response="igtPC:playerContextData" checkBoxState="Checked" />
+    <pair request="igtPC:requestPlayerContextUpdate" response="igtPC:requestPlayerContextUpdateAck" checkBoxState="Checked" />
+    <pair request="igtPC:cancelPlayerContextUpdate" response="igtPC:cancelPlayerContextUpdateAck" checkBoxState="Checked" />
+    <pair request="igtPC:updatePlayerContext" response="igtPC:updatePlayerContextAck" checkBoxState="Checked" />
+    <pair request="igtPC:lockPlayerContext" response="igtPC:lockPlayerContextAck" checkBoxState="Checked" />
+    <pair request="igtPC:unlockPlayerContext" response="igtPC:unlockPlayerContextAck" checkBoxState="Checked" />
+    <pair request="igtPC:gameExit" response="igtPC:gameExitAck" checkBoxState="Checked" />
+    <pair request="igtPC:forceUnlock" response="igtPC:forceUnlockAck" checkBoxState="Checked" />
+    <pair request="igtPC:forceUnlockAll" response="igtPC:forceUnlockAllAck" checkBoxState="Checked" />
+    <pair request="igtPC:reprintPlayerTicket" response="igtPC:reprintTicketStatus" checkBoxState="Checked" />
+  </class>
+  <class name="igtSC:smartCard" checkBoxState="Checked">
+    <pair request="igtSC:transactionReport" response="igtSC:transactionReportAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2sGL:gameLink" checkBoxState="Checked">
+    <pair request="g2sGL:glSetSub" response="g2sGL:glSetSubAck" checkBoxState="Checked" />
+  </class>
+  <class name="GtkCO:cashout" checkBoxState="Checked">
+    <pair request="GtkCO:commitCashoutRequest" response="GtkCO:commitCashoutRequestAck" checkBoxState="Checked" />
+  </class>
+  <class name="gtk:gameConfig" checkBoxState="Checked">
+    <pair request="gtk:gameChangeStatus" response="gtk:gameChangeStatusAck" checkBoxState="Checked" />
+  </class>
+  <class name="tleIP:informedPlayer" checkBoxState="Checked">
+    <pair request="tleIP:getIpPinInfo" response="tleIP:ipPinInfo" checkBoxState="Checked" />
+    <pair request="tleIP:validateIpPin" response="tleIP:validateIpAck" checkBoxState="Checked" />
+    <pair request="tleIP:ipStatus" response="tleIP:ipStatusAck" checkBoxState="Checked" />
+    <pair request="tleIP:getIpKeyPair" response="tleIP:ipKeyPair" checkBoxState="Checked" />
+  </class>
+  <class name="igtTourn:tournament" checkBoxState="Checked">
+    <pair request="igtTourn:tournamentSessionEnd" response="igtTourn:tournamentSessionEndAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2sMP:mystery" checkBoxState="Checked">
+    <pair request="g2sMP:gameResult" response="g2sMP:gameResultAck" checkBoxState="Checked" />
+    <pair request="g2sMP:mysteryCommit" response="g2sMP:mysteryCommitAck" checkBoxState="Checked" />
+  </class>
+  <class name="g2sSP:spc" checkBoxState="Checked">
+    <pair request="g2sSP:spcLevelReset" response="g2sSP:spcLevelResetAck" checkBoxState="Checked" />
+	<pair request="g2sSP:commitSpcLevelAdjustment" response="g2sSP:commitSpcLevelAdjustmentAck" checkBoxState="Checked" />
+  </class>
+  <class name="igtSPCConfig:spcConfig" checkBoxState="Checked">
+    <pair request="igtSPCConfig:commitSPCConfig" response="igtSPCConfig:commitSPCConfigAck" checkBoxState="Checked"/>
+  </class>
+  <class name="igtGs:gameSet" checkBoxState="Checked">
+    <pair request="igtGs:activeGameSetChangeStatus" response="igtGs:activeGameSetChangeStatusAck" checkBoxState="Checked" />
+	<pair request="igtGs:activeGameSets" response="igtGs:activeGameSetsAck" checkBoxState="Checked" />
+  </class>
+
+</all>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:intf="http://axis.matrix" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:impl="http://axis.matrix" targetNamespace="http://axis.matrix" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types />
+  <wsdl:message name="executeMQLRequest">
+    <wsdl:part name="in0" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="executeMQLResponse">
+    <wsdl:part name="executeMQLReturn" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:portType name="MQLService">
+    <wsdl:operation name="executeMQL" parameterOrder="in0">
+      <wsdl:input name="executeMQLRequest" message="impl:executeMQLRequest" />
+      <wsdl:output name="executeMQLResponse" message="impl:executeMQLResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="MatrixAxisMQLServiceSoapBinding" type="impl:MQLService">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc" />
+    <wsdl:operation name="executeMQL">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="executeMQLRequest">
+        <wsdlsoap:body use="encoded" namespace="http://axis.matrix" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="executeMQLResponse">
+        <wsdlsoap:body use="encoded" namespace="http://axis.matrix" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="MQLServiceService">
+    <wsdl:port name="MatrixAxisMQLService" binding="impl:MatrixAxisMQLServiceSoapBinding">
+      <wsdlsoap:address location="http://usrnopmtxa05.myigt.com:8080/enovia/services/MatrixAxisMQLService" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,57 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="IGT.SQES.CodeDominator.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="ReferencedAssemblies" Type="System.Collections.Specialized.StringCollection" Scope="Application">
+      <Value Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;string&gt;egmfactory.dll&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.Common.dll&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Avp.dll&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Bronx.dll&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Interfaces.dll&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Sas.dll&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.gameutilities.dll&lt;/string&gt;
+  &lt;string&gt;supportinterfaces.dll&lt;/string&gt;
+  &lt;string&gt;nunit.framework.dll&lt;/string&gt;
+  &lt;string&gt;matrixlinkservice.dll&lt;/string&gt;
+  &lt;string&gt;matrixlink.dll&lt;/string&gt;
+  &lt;string&gt;log.dll&lt;/string&gt;
+  &lt;string&gt;igt.pa.egmmanager.clientlib.dll&lt;/string&gt;
+  &lt;string&gt;igt.pa.automation.gametest.dll&lt;/string&gt;
+  &lt;string&gt;igt.nunit.extensions.dll&lt;/string&gt;
+  &lt;string&gt;fsharp.core.dll&lt;/string&gt;
+  &lt;string&gt;egmtouch.dll&lt;/string&gt;
+  &lt;string&gt;egmfactory.dll&lt;/string&gt;
+  &lt;string&gt;dependencychecker.dll&lt;/string&gt;
+  &lt;string&gt;cookcomputing.xmlrpcv2.dll&lt;/string&gt;
+  &lt;string&gt;configconnection.dll&lt;/string&gt;
+  &lt;string&gt;ciloci.flee.dll&lt;/string&gt;
+  &lt;string&gt;bighclient.dll&lt;/string&gt;
+&lt;/ArrayOfString&gt;</Value>
+    </Setting>
+    <Setting Name="NamespaceImports" Type="System.Collections.Specialized.StringCollection" Scope="Application">
+      <Value Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;ArrayOfString xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Common&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Avp&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Bronx&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Interfaces&lt;/string&gt;
+  &lt;string&gt;IGT.PA.Framework.EgmClients.Interfaces.Enumerations&lt;/string&gt;
+&lt;/ArrayOfString&gt;</Value>
+    </Setting>
+    <Setting Name="NamespaceName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">RuntimeScriptExecuter</Value>
+    </Setting>
+    <Setting Name="ClassName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Executer</Value>
+    </Setting>
+    <Setting Name="MethodName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Execute</Value>
+    </Setting>
+    <Setting Name="ReturnPropertyName" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">Result</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

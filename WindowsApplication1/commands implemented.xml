@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<commandsImplemented>
+  <class schemaFileName="g2sBonus.xsd" namespace="g2s" name="bonus">
+    <command namespace="g2s" name="bonusActivity" />
+    <command namespace="g2s" name="cancelBonusAward" />
+    <command namespace="g2s" name="getBonusLog" />
+    <command namespace="g2s" name="getBonusLogStatus" />
+    <command namespace="g2s" name="getBonusProfile" />
+    <command namespace="g2s" name="getBonusStatus" />
+    <command namespace="g2s" name="setBonusAward" />
+    <command namespace="g2s" name="setBonusLockOut" />
+    <command namespace="g2s" name="setBonusMessage" />
+    <command namespace="g2s" name="setBonusState" />
+    <command namespace="g2s" name="setGameDelay" />
+  </class>
+  <class schemaFileName="g2sCabinet.xsd" namespace="g2s" name="cabinet">
+    <command namespace="g2s" name="getCabinetProfile" />
+    <command namespace="g2s" name="getCabinetStatus" />
+    <command namespace="g2s" name="getDateTime" />
+    <command namespace="g2s" name="resetProcessor" />
+    <command namespace="g2s" name="setCabinetLockOut" />
+    <command namespace="g2s" name="setCabinetState" />
+    <command namespace="g2s" name="setDateTime" />
+  </class>
+  <class schemaFileName="g2sCoinAcceptor.xsd" namespace="g2s" name="coinAcceptor">
+    <command namespace="g2s" name="getCoinAcceptorProfile" />
+    <command namespace="g2s" name="getCoinAcceptorStatus" />
+    <command namespace="g2s" name="setCoinAcceptorState" />
+  </class>
+  <class schemaFileName="g2sCommConfig.xsd" namespace="g2s" name="commConfig">
+    <command namespace="g2s" name="authorizeCommChange" />
+    <command namespace="g2s" name="cancelCommChange" />
+    <command namespace="g2s" name="enterCommConfigMode" />
+    <command namespace="g2s" name="getCommChangeLog" />
+    <command namespace="g2s" name="getCommChangeLogStatus" />
+    <command namespace="g2s" name="getCommConfigModeStatus" />
+    <command namespace="g2s" name="getCommConfigProfile" />
+    <command namespace="g2s" name="getCommHostList" />
+    <command namespace="g2s" name="setCommChange" />
+  </class>
+  <class schemaFileName="g2sCommunications.xsd" namespace="g2s" name="communications">
+    <command namespace="g2s" name="getCommsProfile" />
+    <command namespace="g2s" name="getCommsStatus" />
+    <command namespace="g2s" name="getDescriptor" />
+    <command namespace="g2s" name="getMcastList" />
+    <command namespace="g2s" name="joinMcast" />
+    <command namespace="g2s" name="keepAlive" />
+    <command namespace="g2s" name="leaveMcast" />
+    <command namespace="g2s" name="mcastKeyUpdate" />
+    <command namespace="g2s" name="setCommsState" />
+    <command namespace="g2s" name="setKeepAlive" />
+  </class>
+  <class schemaFileName="g2sDownload.xsd" namespace="g2s" name="download">
+    <command namespace="g2s" name="addPackage" />
+    <command namespace="g2s" name="authorizeScript" />
+    <command namespace="g2s" name="cancelScript" />
+    <command namespace="g2s" name="createPackage" />
+    <command namespace="g2s" name="deletePackage" />
+    <command namespace="g2s" name="getDownloadProfile" />
+    <command namespace="g2s" name="getDownloadStatus" />
+    <command namespace="g2s" name="getModuleList" />
+    <command namespace="g2s" name="getPackageList" />
+    <command namespace="g2s" name="getPackageLog" />
+    <command namespace="g2s" name="getPackageLogStatus" />
+    <command namespace="g2s" name="getPackageStatus" />
+    <command namespace="g2s" name="getScriptList" />
+    <command namespace="g2s" name="getScriptLog" />
+    <command namespace="g2s" name="getScriptLogStatus" />
+    <command namespace="g2s" name="getScriptStatus" />
+    <command namespace="g2s" name="readPackageContents" />
+    <command namespace="g2s" name="setDownloadState" />
+    <command namespace="g2s" name="setScript" />
+    <command namespace="g2s" name="uploadPackage" />
+  </class>
+  <class schemaFileName="g2sEventHandler.xsd" namespace="g2s" name="eventHandler">
+    <command namespace="g2s" name="clearEventSub" />
+    <command namespace="g2s" name="getEventHandlerLog" />
+    <command namespace="g2s" name="getEventHandlerLogStatus" />
+    <command namespace="g2s" name="getEventHandlerProfile" />
+    <command namespace="g2s" name="getEventHandlerStatus" />
+    <command namespace="g2s" name="getEventSub" />
+    <command namespace="g2s" name="getSupportedEvents" />
+    <command namespace="g2s" name="setEventHandlerState" />
+    <command namespace="g2s" name="setEventSub" />
+  </class>
+  <class schemaFileName="g2sGamePlay.xsd" namespace="g2s" name="gamePlay">
+    <command namespace="g2s" name="getGameDenoms" />
+    <command namespace="g2s" name="getGamePlayProfile" />
+    <command namespace="g2s" name="getGamePlayStatus" />
+    <command namespace="g2s" name="getRecallLog" />
+    <command namespace="g2s" name="getRecallLogStatus" />
+    <command namespace="g2s" name="setActiveDenoms" />
+    <command namespace="g2s" name="setGamePlayState" />
+  </class>
+  <class schemaFileName="g2sGAT.xsd" namespace="g2s" name="gat">
+    <command namespace="g2s" name="doVerification" />
+    <command namespace="g2s" name="getComponentList" />
+    <command namespace="g2s" name="getGatLog" />
+    <command namespace="g2s" name="getGatLogStatus" />
+    <command namespace="g2s" name="getGatProfile" />
+    <command namespace="g2s" name="getSpecialFunctions" />
+    <command namespace="g2s" name="getVerificationStatus" />
+    <command namespace="g2s" name="runSpecialFunction" />
+  </class>
+  <class schemaFileName="g2sHandpay.xsd" namespace="g2s" name="handpay">
+    <command namespace="g2s" name="getHandpayLog" />
+    <command namespace="g2s" name="getHandpayLogStatus" />
+    <command namespace="g2s" name="getHandpayProfile" />
+    <command namespace="g2s" name="getHandpayStatus" />
+    <command namespace="g2s" name="setHandpayState" />
+    <command namespace="g2s" name="setRemoteKeyOff" />
+  </class>
+    <class schemaFileName="g2sHardware.xsd" namespace="g2sHW" name="hardware">
+    <command namespace="g2sHW" name="getHardwareStatus" />
+    <command namespace="g2sHW" name="getHardwareDevices" />
+  </class>
+  <class schemaFileName="g2sHopper.xsd" namespace="g2s" name="hopper">
+    <command namespace="g2s" name="getHopperProfile" />
+    <command namespace="g2s" name="getHopperStatus" />
+    <command namespace="g2s" name="setHopperState" />
+  </class>
+  <class schemaFileName="g2sIdReader.xsd" namespace="g2s" name="idReader">
+    <command namespace="g2s" name="getIdReaderProfile" />
+    <command namespace="g2s" name="getIdReaderStatus" />
+    <command namespace="g2s" name="setIdReaderState" />
+    <command namespace="g2s" name="setIdValidation" />
+  </class>
+  <class schemaFileName="g2sMeters.xsd" namespace="g2s" name="meters">
+    <command namespace="g2s" name="clearMeterSub" />
+    <command namespace="g2s" name="getMeterInfo" />
+    <command namespace="g2s" name="getMeterSub" />
+    <command namespace="g2s" name="setMeterSub" />
+  </class>
+  <class schemaFileName="g2sNoteAcceptor.xsd" namespace="g2s" name="noteAcceptor">
+    <command namespace="g2s" name="getNoteAcceptorProfile" />
+    <command namespace="g2s" name="getNoteAcceptorStatus" />
+    <command namespace="g2s" name="getNotesAccepted" />
+    <command namespace="g2s" name="getNotesAcceptedStatus" />
+    <command namespace="g2s" name="setNoteAcceptorState" />
+  </class>
+  <class schemaFileName="g2sOptionConfig.xsd" namespace="g2s" name="optionConfig">
+    <command namespace="g2s" name="authorizeOptionChange" />
+    <command namespace="g2s" name="cancelOptionChange" />
+    <command namespace="g2s" name="enterOptionConfigMode" />
+    <command namespace="g2s" name="getOptionChangeLog" />
+    <command namespace="g2s" name="getOptionChangeLogStatus" />
+    <command namespace="g2s" name="getOptionConfigModeStatus" />
+    <command namespace="g2s" name="getOptionConfigProfile" />
+    <command namespace="g2s" name="getOptionList" />
+    <command namespace="g2s" name="setOptionChange" />
+  </class>
+  <class schemaFileName="g2sPlayer.xsd" namespace="g2s" name="player">
+    <command namespace="g2s" name="getPlayerLog" />
+    <command namespace="g2s" name="getPlayerLogStatus" />
+    <command namespace="g2s" name="getPlayerProfile" />
+    <command namespace="g2s" name="getPlayerStatus" />
+    <command namespace="g2s" name="setCarryOver" />
+    <command namespace="g2s" name="setCountdownOverride" />
+    <command namespace="g2s" name="setHostPoints" />
+    <command namespace="g2s" name="setPlayerMessage" />
+    <command namespace="g2s" name="setPlayerOverride" />
+    <command namespace="g2s" name="setPlayerState" />
+    <command namespace="g2s" name="setPointBalance" />
+  </class>
+  <class schemaFileName="g2sPrinter.xsd" namespace="g2s" name="printer">
+    <command namespace="g2s" name="getPrinterProfile" />
+    <command namespace="g2s" name="getPrinterStatus" />
+    <command namespace="g2s" name="getPrinterTemplates" />
+    <command namespace="g2s" name="getPrintLog" />
+    <command namespace="g2s" name="getPrintLogStatus" />
+    <command namespace="g2s" name="printTicket" />
+    <command namespace="g2s" name="setPrinterState" />
+  </class>
+  <class schemaFileName="g2sVoucher.xsd" namespace="g2s" name="voucher">
+    <command namespace="g2s" name="getVoucherLog" />
+    <command namespace="g2s" name="getVoucherLogStatus" />
+    <command namespace="g2s" name="getVoucherProfile" />
+    <command namespace="g2s" name="getVoucherStatus" />
+    <command namespace="g2s" name="setVoucherLockOut" />
+    <command namespace="g2s" name="setVoucherState" />
+  </class>
+  <class schemaFileName="igtMediaDisplay.xsd" namespace="igtMediaDisplay" name="mediaDisplay">
+    <command namespace="igtMediaDisplay" name="getMediaDisplayProfile" />
+    <command namespace="igtMediaDisplay" name="setMediaDisplayState" />
+    <command namespace="igtMediaDisplay" name="getMediaDisplayStatus" />
+    <command namespace="igtMediaDisplay" name="setMediaDisplayLockOut" />
+    <command namespace="igtMediaDisplay" name="loadContent" />
+    <command namespace="igtMediaDisplay" name="releaseContent" />
+    <command namespace="igtMediaDisplay" name="setActiveContent" />
+    <command namespace="igtMediaDisplay" name="getContentStatus" />
+    <command namespace="igtMediaDisplay" name="showMediaDisplay" />
+    <command namespace="igtMediaDisplay" name="hideMediaDisplay" />
+    <command namespace="igtMediaDisplay" name="getContentLogStatus" />
+    <command namespace="igtMediaDisplay" name="getContentLog" />
+  </class>
+  <class schemaFileName="igtLicensing.xsd" namespace="igtLicensing" name="licensing">
+    <command namespace="igtLicensing" name="getCurrentLicenseList" />
+    <command namespace="igtLicensing" name="getLicensingLog" />
+    <command namespace="igtLicensing" name="getLicensingLogStatus" />
+    <command namespace="igtLicensing" name="getLicensingProfile" />
+    <command namespace="igtLicensing" name="getLicensingStatus" />
+    <command namespace="igtLicensing" name="revokeLicense" />
+    <command namespace="igtLicensing" name="setLicensingState" />
+    <command namespace="igtLicensing" name="updateLicensingConfig" />
+  </class>
+  <class schemaFileName="igtLicensingSecurityData.xsd" namespace="igtLicensingSecurityData" name="securityData">
+    <command namespace="igtLicensingSecurityData" name="licenseHeartbeatAckPayload" />
+    <command namespace="igtLicensingSecurityData" name="licenseResponsePayload" />
+    <command namespace="igtLicensingSecurityData" name="licensingConfigPayload" />
+    <command namespace="igtLicensingSecurityData" name="securityDataPayload" />
+  </class>
+  <class schemaFileName="igtPlayerContext.xsd" namespace="igtPC" name="playerContext">
+    <command namespace="igtPC" name="applicationData" />
+    <command namespace="igtPC" name="createPlayerIdStatus" />
+    <command namespace="igtPC" name="getPlayerContextLog" />
+    <command namespace="igtPC" name="getPlayerContextLogStatus" />
+    <command namespace="igtPC" name="getPlayerContextProfile" />
+    <command namespace="igtPC" name="getPlayerContextStatus" />
+    <command namespace="igtPC" name="playerContextData" />
+    <command namespace="igtPC" name="playerContextHeartbeat" />
+    <command namespace="igtPC" name="playerIdUpdate" />
+    <command namespace="igtPC" name="reprintTicketStatus" />
+    <command namespace="igtPC" name="secondPlayerIdPresented" />
+    <command namespace="igtPC" name="setPlayerContextState" />
+  </class>
+  <!--<class schemaFileName="g2sCentral.xsd" namespace="g2s" name="central">
+    <command namespace="g2s" name="getCentralLog" />
+    <command namespace="g2s" name="getCentralLogStatus" />
+    <command namespace="g2s" name="getCentralProfile" />
+    <command namespace="g2s" name="getCentralStatus" />
+    <command namespace="g2s" name="setCentralState" />
+  </class>
+  <class schemaFileName="g2sDeviceConfig" namespace="g2s" name="deviceConfig">
+    <command namespace="g2s" name="authorizeDeviceChange" />
+    <command namespace="g2s" name="cancelDeviceChange" />
+    <command namespace="g2s" name="deviceChangeLog" />
+    <command namespace="g2s" name="deviceChangeLogList" />
+    <command namespace="g2s" name="deviceChangeLogStatus" />
+    <command namespace="g2s" name="deviceChangeStatus" />
+    <command namespace="g2s" name="deviceChangeStatusAck" />
+    <command namespace="g2s" name="deviceConfig" />
+    <command namespace="g2s" name="deviceConfigStatus" />
+    <command namespace="g2s" name="deviceOperation" />
+    <command namespace="g2s" name="deviceOperationList" />
+    <command namespace="g2s" name="getDeviceChangeLog" />
+    <command namespace="g2s" name="getDeviceChangeLogStatus" />
+    <command namespace="g2s" name="getDeviceConfigStatus" />
+    <command namespace="g2s" name="setDeviceChange" />
+    <command namespace="g2s" name="setDeviceConfigState" />
+  </class>
+  <class schemaFileName="g2sNoteDispenser.xsd" namespace="g2s" name="noteDispenser">
+    <command namespace="g2s" name="getNoteDispenserProfile" />
+    <command namespace="g2s" name="getNoteDispenserStatus" />
+    <command namespace="g2s" name="getNotesDispensed" />
+    <command namespace="g2s" name="getNotesDispensedStatus" />
+    <command namespace="g2s" name="setNoteDispenserState" />
+  </class>-->
+  <class schemaFileName="g2sProgressive.xsd" namespace="g2s" name="progressive">
+    <command namespace="g2s" name="getProgressiveLog" />
+    <command namespace="g2s" name="getProgressiveLogStatus" />
+    <command namespace="g2s" name="getProgressiveProfile" />
+    <command namespace="g2s" name="getProgressiveStatus" />
+    <command namespace="g2s" name="setProgressiveLockOut" />
+    <command namespace="g2s" name="setProgressiveState" />
+    <command namespace="g2s" name="setProgressiveValue" />
+  </class>
+  <class schemaFileName="g2sWAT.xsd" namespace="g2s" name="wat">
+    <command namespace="g2s" name="cancelRequest" />
+    <command namespace="g2s" name="getWatLog" />
+    <command namespace="g2s" name="getWatLogStatus" />
+    <command namespace="g2s" name="getWatProfile" />
+    <command namespace="g2s" name="getWatStatus" />
+    <command namespace="g2s" name="initiateRequest" />
+    <command namespace="g2s" name="setWatCashOut" />
+    <command namespace="g2s" name="setWatLockOut" />
+    <command namespace="g2s" name="setWatState" />
+  </class>
+</commandsImplemented>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<periodicRequests xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtMJT="http://g2s.igt.com/bonus/mjt/v1.0.0" xmlns:igtBonus="http://g2s.igt.com/bonus/limits/v1.0.0" xmlns:igtWM="http://g2s.igt.com/bonus/wm/v1.0.0" xmlns:igtMediaDisplay="http://g2s.igt.com/mediaDisplay/v1.0.3" xmlns:igtHVE="http://g2s.igt.com/communications/verification/v1.0.0" xmlns:igtLicensing="http://g2s.igt.com/licensing/v1.0.0" xmlns:igtLicensingSecurityData="http://g2s.igt.com/licensing/securityData/v1.0.0" xmlns:GtkCO="http://www.gamingstandards.com/g2s/schemas/v1.0.3/GtkCO" xmlns:digsig="http://www.w3.org/2000/09/xmldsig#" xmlns:xmldsig-core-schema="http://www.w3.org/2000/09/xmldsig#">
+  <!-- BONUS -->
+  <g2s:bonus>
+    <g2s:bonusActivity g2s:bonusActive="true" />
+  </g2s:bonus>
+  <!-- PROGRESSIVE -->
+  <g2s:progressive>
+    <g2s:setProgressiveValue>
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="1" g2s:progValueAmt="80000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="2" g2s:progValueAmt="60000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="3" g2s:progValueAmt="40000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="4" g2s:progValueAmt="20000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="5" g2s:progValueAmt="10000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="6" g2s:progValueAmt="5000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="7" g2s:progValueAmt="2000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="8" g2s:progValueAmt="1000000" g2s:progValueSeq="1" />
+    </g2s:setProgressiveValue>
+  </g2s:progressive>
+</periodicRequests>

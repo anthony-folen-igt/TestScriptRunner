@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+	<Folder FolderName="DTD/Schemas" ExtStr="dtd;dcd;xdr;biz;xsd">
+		<File FilePath="mdCabinet.xsd" HomeFolder="Yes"/>
+		<File FilePath="mdComms.xsd" HomeFolder="Yes"/>
+		<File FilePath="mdEventHandler.xsd" HomeFolder="Yes"/>
+		<File FilePath="mdInclude.xsd" HomeFolder="Yes"/>
+		<File FilePath="mdMsg.xsd" HomeFolder="Yes"/>
+		<File FilePath="mdMeters.xsd" HomeFolder="Yes"/>
+	</Folder>
+</Project>

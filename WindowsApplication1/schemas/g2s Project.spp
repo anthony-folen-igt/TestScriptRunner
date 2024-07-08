@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+	<Folder FolderName="DTD/Schemas" ExtStr="dtd;dcd;xdr;biz;xsd">
+		<File FilePath="g2sMeters.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sHandpay.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sMessage.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sEventHandler.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sCommConfig.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sCabinet.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sGamePlay.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sOptionConfig.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sIncludeClasses.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sIncludeGlobal.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sIncludeConfig.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sHopper.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sCoinAcceptor.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sNoteAcceptor.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sNoteDispenser.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sPrinter.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sIdReader.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sPlayer.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sVoucher.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sBonus.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sProgressive.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sWAT.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sCentral.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sGAT.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sCommunications.xsd" HomeFolder="Yes"/>
+		<File FilePath="g2sDownload.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtTournament.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtBonus-limits.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtBonus-MJT-FreeSpin.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtBonus-WM.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtMediaDisplay.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtPlayer-limits.xsd" HomeFolder="Yes"/>
+		<File FilePath="igtPlayer-WM.xsd" HomeFolder="Yes"/>
+	</Folder>
+</Project>

@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<responseDetails xmlns:g2s="http://www.gamingstandards.com/g2s/schemas/v1.0.3" xmlns:igtGs="http://g2s.igt.com/gameSet/v1.0.0" xmlns:igtMJT="http://g2s.igt.com/bonus/mjt/v1.0.0" xmlns:igtBonus="http://g2s.igt.com/bonus/limits/v1.0.0" xmlns:igtWM="http://g2s.igt.com/bonus/wm/v1.0.0" xmlns:igtMediaDisplay="http://g2s.igt.com/mediaDisplay/v1.0.3" xmlns:igtHVE="http://g2s.igt.com/communications/verification/v1.0.0" xmlns:igtLicensing="http://g2s.igt.com/licensing/v1.0.0" xmlns:igtLicensingSecurityData="http://g2s.igt.com/licensing/securityData/v1.0.0" xmlns:GtkCO="http://www.gamingstandards.com/g2s/schemas/v1.0.3/GtkCO" xmlns:igtTourn="http://g2s.igt.com/tournament/v1.0.0" xmlns:digsig="http://www.w3.org/2000/09/xmldsig#" xmlns:xmldsig-core-schema="http://www.w3.org/2000/09/xmldsig#" xmlns:tleIP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/tleIP" xmlns:GtkMR="http://www.gamingStandards.com/g2s/schemas/v1.0.3/GtkMR" xmlns:gtk="http://www.gtech.com/gtk/g2sExtensions" xmlns:g2sMP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtMP" xmlns:g2sSP="http://www.gamingstandards.com/g2s/schemas/v1.0.3/ExtSP" xmlns:igtSPCConfig="http://www.gamingstandards.com/igt/schemas/spcConfig" xmlns:igtRemoteAdjust="http://www.gamingstandards.com/igt/schemas/SPCRemoteAdjust">
+  <!-- ### CENTRAL ### -->
+  <g2s:central request="g2s:getCentralOutcome">
+    <g2s:centralOutcome g2s:transactionId="autofill">
+      <g2s:outcome g2s:outcomeId="1" g2s:gameSetId="0" g2s:subSetId="0" g2s:outcomeReference="G2S_indirect" />
+    </g2s:centralOutcome>
+  </g2s:central>
+  <g2s:central request="gtk:getCentralOutcome">
+    <gtk:centralOutcome g2s:transactionId="autofill">
+      <gtk:outcomeExtn g2s:outcomeId="1" g2s:gameSetId="0" g2s:subSetId="0" g2s:outcomeReference="G2S_indirect" gtk:hostCashableAmt="0" />
+    </gtk:centralOutcome>
+  </g2s:central>
+  <g2s:central request="g2s:commitOutcome">
+    <g2s:commitOutcomeAck g2s:transactionId="autofill" />
+  </g2s:central>
+  <!-- CABINET -->
+  <g2s:cabinet request="GtkMR:masterResetStatus">
+    <GtkMR:masterResetStatusAck GtkMR:requestId="autofill" />
+  </g2s:cabinet>
+  <g2s:cabinet request="gtk:masterResetStatus">
+    <gtk:masterResetStatusAck gtk:requestId="autofill" />
+  </g2s:cabinet>
+  <!--COINACCEPTOR-->
+  <g2s:coinAcceptor request="gtk:acceptedCoin">
+    <gtk:acceptedCoinAck g2s:transactionId="autofill" />
+  </g2s:coinAcceptor>
+  <!--COMMUNICATIONS-->
+  <g2s:communications request="g2s:commsOnLine">
+    <g2s:commsOnLineAck g2s:syncTimer="30000" igtHVE:igtVerificationData="autofill" igtHVE:igtVerificationVersion="autofill" />
+  </g2s:communications>
+  <g2s:communications request="g2s:keepAlive">
+    <g2s:keepAliveAck />
+  </g2s:communications>
+  <g2s:communications request="g2s:getMcastKeyUpdate">
+    <g2s:mcastKeyUpdate g2s:multicastId="autofill" g2s:securityParams="" />
+  </g2s:communications>
+  <g2s:communications request="g2s:commsClosing">
+    <g2s:commsClosingAck />
+  </g2s:communications>
+  <g2s:communications request="g2s:commsStatus">
+    <g2s:getDescriptor g2s:deviceClass="G2S_all" g2s:deviceId="-1" />
+  </g2s:communications>
+  <g2s:communications request="g2s:descriptorList">
+    <g2s:setKeepAlive g2s:interval="90000" />
+  </g2s:communications>
+  <g2s:communications request="g2s:commsDisabled">
+    <g2s:commsDisabledAck g2s:syncTimer="30000" />
+  </g2s:communications>
+  <!-- DOWNLOAD -->
+  <g2s:download>
+    <g2s:packageStatusAck />
+  </g2s:download>
+  <g2s:download>
+    <g2s:scriptStatusAck />
+  </g2s:download>
+  <!-- EVENT HANDLER -->
+  <g2s:eventHandler request="g2s:eventReport">
+    <g2s:eventAck g2s:eventId="autofill" />
+  </g2s:eventHandler>
+  <!--GAME CONFIG-->
+  <gtk:gameConfig request="gtk:gameChangeStatus">
+    <gtk:gameChangeStatusAck />
+  </gtk:gameConfig>
+  <!--GAME SET-->
+  <igtGs:gameSet request="igtGs:activeGameSetChangeStatus">
+    <igtGs:activeGameSetChangeStatusAck igtGs:configurationId="autofill" igtGs:transactionId="autofill" />
+  </igtGs:gameSet>
+  <igtGs:gameSet request="igtGs:activeGameSets">
+    <igtGs:activeGameSetsAck  />
+  </igtGs:gameSet>
+  <!-- GAT -->
+  <g2s:gat>
+    <g2s:verificationResultAck g2s:transactionId="autofill" g2s:verificationId="autofill">
+      <g2s:componentAck g2s:componentId="autofill" g2s:passed="true" />
+    </g2s:verificationResultAck>
+  </g2s:gat>
+  <!-- ID READER -->
+  <g2s:idReader>
+    <g2s:setIdValidation g2s:idNumber="autofill" g2s:idType="G2S_player" g2s:idValidDateTime="2008-04-30T20:26:58.117-00:00" g2s:idValidSource="G2S_host" g2s:idState="G2S_active" g2s:idPreferName="John" g2s:idFullName="John Doe" g2s:idClass="Senior" g2s:localeId="EN_US" g2s:playerId="0000000400881880" g2s:idValidExpired="false" />
+  </g2s:idReader>
+  <!-- HANDPAY -->
+  <g2s:handpay request="g2s:handpayRequest">
+    <g2s:handpayAck g2s:transactionId="autofill" />
+  </g2s:handpay>
+  <g2s:handpay request="g2s:keyedOff">
+    <g2s:keyedOffAck g2s:transactionId="autofill" />
+  </g2s:handpay>
+  <!--MYSTERY-->
+  <g2sMP:mystery request="g2sMP:gameResult">
+    <g2sMP:gameResultAck/>
+  </g2sMP:mystery>
+  <g2sMP:mystery request="g2sMP:mysteryCommit">
+    <g2sMP:mysteryCommitAck g2sMP:transactionId="autofill"/>
+  </g2sMP:mystery>
+  <!--NOTEACCEPTOR-->
+  <g2s:noteAcceptor request="gtk:commitNote">
+    <gtk:commitNoteAck gtk:transactionId="autofill" />
+  </g2s:noteAcceptor>
+  <g2s:noteAcceptor request="gtk:redeemNote">
+    <gtk:authorizeNote gtk:transactionId="autofill" gtk:baseCashableAmt="autofill" gtk:hostAction="GTK_redeem" gtk:hostCashableAmt="autofill" />
+  </g2s:noteAcceptor>
+  <!--OPTIONCONFIG-->
+  <g2s:optionConfig request="g2s:optionChangeStatus">
+    <g2s:optionChangeStatusAck g2s:configurationId="autofill" g2s:transactionId="autofill"/>
+  </g2s:optionConfig>
+  <g2s:optionConfig request="g2s:optionList">
+    <g2s:optionListAck/>
+  </g2s:optionConfig>
+  <!--PLAYER-->
+  <g2s:player request="g2s:getCountdownOverride">
+    <g2s:setCountdownOverride />
+  </g2s:player>
+  <g2s:player request="g2s:playerSessionEnd">
+    <g2s:playerSessionEndAck g2s:transactionId="autofill" />
+  </g2s:player>
+  <g2s:player request="g2s:playerSessionStart">
+    <g2s:playerSessionStartAck g2s:transactionId="autofill" />
+  </g2s:player>
+  <!--PROGRESSIVE-->
+  <g2s:progressive request="g2s:progressiveHit">
+    <g2s:setProgressiveWin g2s:transactionId="autofill" g2s:progId="autofill" g2s:levelId="autofill" g2s:progWinAmt="autofill" g2s:progWinText="autofill" g2s:progWinSeq="autofill" g2s:payMethod="G2S_payAny" g2s:textMessage="TSR_Automatic_setProgressiveWin_Response" g2s:msgDuration="30000" />
+  </g2s:progressive>
+  <g2s:progressive request="g2s:progressiveCommit">
+    <g2s:progressiveCommitAck g2s:transactionId="autofill" />
+  </g2s:progressive>
+  <g2s:progressive request="g2s:getProgressiveHostInfo">
+    <g2s:progressiveHostInfo>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="1">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="8">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="7">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="6">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="5">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="4">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="3">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+      <g2s:progressiveLevel g2s:progId="1" g2s:levelId="2">
+        <g2s:rangeHigh g2s:numberOfCredits="214748364" g2s:denomId="5000" g2s:odds="0" />
+        <g2s:rangeLow g2s:numberOfCredits="1" g2s:denomId="5000" g2s:odds="0" />
+      </g2s:progressiveLevel>
+    </g2s:progressiveHostInfo>
+  </g2s:progressive>
+  <g2s:progressive>
+    <g2s:setProgressiveValue>
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="1" g2s:progValueAmt="80000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="2" g2s:progValueAmt="60000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="3" g2s:progValueAmt="40000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="4" g2s:progValueAmt="20000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="5" g2s:progValueAmt="10000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="6" g2s:progValueAmt="5000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="7" g2s:progValueAmt="2000000" g2s:progValueSeq="1" />
+      <g2s:setLevelValue g2s:progId="0" g2s:levelId="8" g2s:progValueAmt="1000000" g2s:progValueSeq="1" />
+    </g2s:setProgressiveValue>
+  </g2s:progressive>
+  <!--spc-->
+  <g2sSP:spc>
+    <g2sSP:spcLevelResetAck g2s:transactionId="autofill"/>
+  </g2sSP:spc>
+  <g2sSP:spc>
+    <igtRemoteAdjust:commitSpcLevelAdjustmentAck g2s:transactionId="autofill" igtRemoteAdjust:adjustmentId="autofill"/>
+  </g2sSP:spc>
+  <!--spcConfig-->
+  <igtSPCConfig:spcConfig>
+    <igtSPCConfig:commitSPCConfigAck g2s:transactionId="autofill" igtSPCConfig:changeId="autofill"/>
+  </igtSPCConfig:spcConfig>
+  <!--VOUCHER-->
+  <g2s:voucher>
+    <g2s:validationData g2s:validationListId="150" g2s:deleteCurrent="false">
+      <g2s:validationIdItem g2s:validationId="123456789012345678" g2s:validationSeed="6546546" />
+    </g2s:validationData>
+  </g2s:voucher>
+  <g2s:voucher request="g2s:commitVoucher">
+    <g2s:commitVoucherAck g2s:transactionId="autofill" />
+  </g2s:voucher>
+  <g2s:voucher request="g2s:issueVoucher">
+    <g2s:issueVoucherAck g2s:transactionId="autofill" />
+  </g2s:voucher>
+  <g2s:voucher request="g2s:redeemVoucher">
+    <g2s:authorizeVoucher g2s:transactionId="autofill" g2s:validationId="autofill" g2s:voucherAmt="2000000" g2s:creditType="G2S_cashable" g2s:voucherSource="G2S_egmIssued" g2s:largeWin="false" g2s:voucherSequence="0" g2s:expireCredits="false" g2s:expireDateTime="2010-04-30T22:22:33.757-00:00" g2s:hostAction="G2S_egmAction" g2s:hostException="0" />
+  </g2s:voucher>
+  <!--WAT-->
+  <g2s:wat>
+    <g2s:watAccountList />
+  </g2s:wat>
+  <g2s:wat>
+    <g2s:watBalance />
+  </g2s:wat>
+  <g2s:wat>
+    <g2s:authorizeTransfer g2s:transactionId="autofill" g2s:requestId="autofill" g2s:watDirection="autofill" g2s:payMethod="autofill" g2s:authCashableAmt="autofill" g2s:authPromoAmt="autofill" g2s:authNonCashAmt="autofill"/>
+  </g2s:wat>
+  <g2s:wat>
+    <g2s:commitTransferAck g2s:transactionId="autofill" g2s:requestId="autofill" />
+  </g2s:wat>
+  <g2s:wat>
+    <g2s:keyPair g2s:keyPairId="autofill" g2s:hashType="autofill" />
+  </g2s:wat>
+  <!--LICENSING-->
+  <igtLicensing:licensing request="igtLicensing:getLicense" xmlns:igtLicensing="http://g2s.igt.com/licensing/v1.0.0">
+    <igtLicensing:licenseResponse igtLicensing:licenseId="autofill" igtLicensing:featureId="autofill" igtLicensing:version="autofill" igtLicensing:transactionId="autofill" igtLicensing:licenseExceptions="autofill">
+      <igtLicensing:payload igtLicensing:value="autofill" />
+    </igtLicensing:licenseResponse>
+  </igtLicensing:licensing>
+  <igtLicensing:licensing request="igtLicensing:queryLicenseAvailability">
+    <igtLicensing:licensingConfig>
+      <igtLicensing:payload igtLicensing:value="autofill" />
+    </igtLicensing:licensingConfig>
+  </igtLicensing:licensing>
+  <igtLicensing:licensing request="igtLicensing:getSecurityData">
+    <igtLicensing:securityData>
+      <igtLicensing:payload igtLicensing:value="autofill" />
+    </igtLicensing:securityData>
+  </igtLicensing:licensing>
+  <igtLicensing:licensing request="igtLicensing:licenseHeartbeat">
+    <igtLicensing:licenseHeartbeatAck>
+      <igtLicensing:payload igtLicensing:value="autofill" />
+    </igtLicensing:licenseHeartbeatAck>
+  </igtLicensing:licensing>
+  <igtLicensing:licensing request="igtLicensing:queryLicenseAvailability">
+    <igtLicensing:licenseAvailability>
+      <igtLicensing:featureAvailability igtLicensing:featureId="autofill" igtLicensing:version="autofill" igtLicensing:featureAvailable="true" />
+    </igtLicensing:licenseAvailability>
+  </igtLicensing:licensing>
+  <igtLicensing:licensing request="igtLicensing:getLicensingConfig">
+    <igtLicensing:releaseLicenseAck igtLicensing:transactionId="autofill" igtLicensing:licenseId="autofill" />
+  </igtLicensing:licensing>
+  <!--LICENSING SECURITY DATA-->
+  <igtLicensingSecurityData:securityData request="igtLicensingSecurityData:getLicensingConfigPayload">
+    <igtLicensingSecurityData:licensingConfigPayload>
+      <igtLicensingSecurityData:nonce>autofill</igtLicensingSecurityData:nonce>
+      <igtLicensingSecurityData:licensingConfigData>
+        <igtLicensingSecurityData:heartbeatRetry>1</igtLicensingSecurityData:heartbeatRetry>
+        <igtLicensingSecurityData:heartbeatInterval>600000</igtLicensingSecurityData:heartbeatInterval>
+        <igtLicensingSecurityData:gracePeriod>3600000</igtLicensingSecurityData:gracePeriod>
+      </igtLicensingSecurityData:licensingConfigData>
+    </igtLicensingSecurityData:licensingConfigPayload>
+  </igtLicensingSecurityData:securityData>
+  <igtLicensingSecurityData:securityData request="igtLicensingSecurityData:getLicensePayload">
+    <igtLicensingSecurityData:licenseResponsePayload>
+      <igtLicensingSecurityData:nonce>autofill</igtLicensingSecurityData:nonce>
+      <igtLicensingSecurityData:licenseData>
+        <igtLicensingSecurityData:licenseId>autofill</igtLicensingSecurityData:licenseId>
+        <igtLicensingSecurityData:featureId>autofill</igtLicensingSecurityData:featureId>
+        <igtLicensingSecurityData:version>autofill</igtLicensingSecurityData:version>
+        <igtLicensingSecurityData:vendorString>Vendor Information</igtLicensingSecurityData:vendorString>
+      </igtLicensingSecurityData:licenseData>
+    </igtLicensingSecurityData:licenseResponsePayload>
+  </igtLicensingSecurityData:securityData>
+  <igtLicensingSecurityData:securityData request="igtLicensingSecurityData:getSecurityDataPayload">
+    <igtLicensingSecurityData:securityDataPayload>
+      <igtLicensingSecurityData:nonce>autofill</igtLicensingSecurityData:nonce>
+      <igtLicensingSecurityData:securityData>
+        <igtLicensingSecurityData:certificate>autofill</igtLicensingSecurityData:certificate>
+      </igtLicensingSecurityData:securityData>
+    </igtLicensingSecurityData:securityDataPayload>
+  </igtLicensingSecurityData:securityData>
+  <igtLicensingSecurityData:securityData request="igtLicensingSecurityData:licenseHeartbeatPayload">
+    <igtLicensingSecurityData:licenseHeartbeatAckPayload>
+      <igtLicensingSecurityData:nonce>autofill</igtLicensingSecurityData:nonce>
+    </igtLicensingSecurityData:licenseHeartbeatAckPayload>
+  </igtLicensingSecurityData:securityData>
+  <!--GTech Cashout-->
+  <!-- ### TOURNAMENT ### -->
+  <igtTourn:tournament request="igtTourn:tournamentSessionEnd">
+    <igtTourn:tournamentSessionEndAck igtTourn:transactionId="autofill" igtTourn:tournamentId="autofill" />
+  </igtTourn:tournament>
+  <GtkCO:cashout request="GtkCO:commitCashoutRequest">
+    <GtkCO:commitCashoutRequestAck g2s:transactionId="autofill" GtkCO:requestId="autofill" />
+  </GtkCO:cashout>
+  <!-- ### INFORMED PLAYER ### -->
+  <tleIP:informedPlayer request="g2s:getIpPinInfo">
+    <tleIP:ipPinInfo tleIP:idReaderType="autofill" tleIP:idNumber="autofill" tleIP:playerId="autofill" tleIP:requiredDevices="0" tleIP:pinEntry="false" tleIP:noPinsMsg="" tleIP:noIdReadersMsg="" />
+  </tleIP:informedPlayer>
+  <tleIP:informedPlayer request="g2s:validateIpPin">
+    <tleIP:validateIpAck tleIP:idReaderType="autofill" tleIP:idNumber="autofill" tleIP:playerId="autofill" tleIP:pinValidationId="" />
+  </tleIP:informedPlayer>
+  <tleIP:informedPlayer request="g2s:ipStatus">
+    <tleIP:ipStatusAck />
+  </tleIP:informedPlayer>
+  <tleIP:informedPlayer request="g2s:getIpKeyPair">
+    <tleIP:ipKeyPair tleIP:keyPairId="autofill" tleIP:idReaderType="autofill" tleIP:hashType="autofill" tleIP:keyValue="" />
+  </tleIP:informedPlayer>
+</responseDetails>

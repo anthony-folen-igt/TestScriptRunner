@@ -1,0 +1,8 @@
+open 10.213.253.33
+g2steam
+avp_1234
+cd temp
+put d:\download\Game020001NC7001.certificate
+put d:\download\Game020001NC7001.package
+disconnect
+quit

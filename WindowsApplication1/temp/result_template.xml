@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestInstance xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <AiVersion>varSummaryAI</AiVersion>
+  <AiPushNumber>varSummaryAiPush</AiPushNumber>
+  <GiVersion>varSummaryGI</GiVersion>
+  <GiPushNumber>varSummaryGiPush</GiPushNumber>
+  <SDK>varSummaryGameEngine</SDK>
+  <ThemeId>varSummaryThemeId</ThemeId>
+  <ThemeType>varSummaryThemeType</ThemeType>
+  <PaytableId>varSummaryPaytable</PaytableId>
+  <WagerCategories>varSummaryPaybackArray.Length</WagerCategories>
+  <PccGame>varSummaryPccGame</PccGame>
+  <GameSetGame>varSummaryGameSetGame</GameSetGame>
+  <ProgressiveAllowed>varSummaryProgAllowed</ProgressiveAllowed>
+  <GamebleAllowed>varSummarySecondaryAllowed</GamebleAllowed>
+  <SupportedLanguages>varSummaryLanguageOptions</SupportedLanguages>
+  <TestFiVersion>varSummaryFiVersion</TestFiVersion>
+  <Os>varSummaryOs</Os>
+  <Bios>varSummaryBios</Bios>
+  <Ram>varSummaryRamGB</Ram>
+  <VideoCard>varSummaryVideoCard</VideoCard>
+  <CabinetIO>varSummaryCabinetInputOutput</CabinetIO>
+  <CabinetStyle>varSummaryCabinetStyle</CabinetStyle>
+  <MainDisplayType>varSummaryMainDisplay</MainDisplayType>
+  <TopDisplayType>varSummaryTopDisplay</TopDisplayType>
+  <ButtonPanelType>varSummaryButtonPanel</ButtonPanelType>
+  <ButtonPanelVersion>varSummaryButtonDriver</ButtonPanelVersion>
+  <PrinterVersion>varSummaryPrinter</PrinterVersion>
+  <BillValVersion>varSummaryBillValidator</BillValVersion>
+  <CardReaderVersion>varSummaryCardReader</CardReaderVersion>
+  <G2sHostPort>varSummaryHostPort</G2sHostPort>
+  <SasAddress>varSummarySasPoll</SasAddress>
+  <WapAddress>varSummaryWapPoll</WapAddress>
+  <IppAddress>varSummaryIppPoll</IppAddress>
+  <QcTestCaseId>818</QcTestCaseId>
+  <TestTool name="TSR" version="TITLE.Version"/>
+  <TestScript name="varSummaryScriptName" code="varSummaryScriptAbbr"/>
+  <TestCase name="varSummarySheetName" code="varSummarySheetAbbr"/>
+  <Results passed="varSummaryPassedCnt" failed="varSummaryFailedCnt"/>
+  <FailedTestModules>varSummaryEgmFailures</FailedTestModules>
+  <RunStartTime>varSheetStartedTime</RunStartTime>
+  <RunStopTime>varSummaryTime</RunStopTime>
+  <TestPhase>pa test</TestPhase>
+  <User>TSR_USERNAME</User>
+  <EgmId>varSummaryEgmId</EgmId>
+  <Version>0.6</Version>
+</TestInstance>
