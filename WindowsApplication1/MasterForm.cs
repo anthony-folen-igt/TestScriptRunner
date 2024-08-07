@@ -185,7 +185,7 @@ namespace WindowsApplication1
          * 2.39 added support for EBP, added ExtractAsync method, add support for hmacsha2, fixed issue with sending multiple g2s messages in 1 script
          * 2.40 updated latest egm api, added pass on failure logic to the g2s message store test type, updated matrix web service 
          * 2.41 added asyncrhonous pad send via script file
-         * 2.42 added to github
+         * 2.42 added to github, added sas be2 and ability to send periodic sas messages
         */
         #endregion
         private const string TSR_Version = "2.42";  
@@ -267,6 +267,8 @@ namespace WindowsApplication1
         bool autoRun = false;
         public Dictionary<String, int> gotoLocations;
         public string sasFile = Path.Combine(Application.StartupPath, "sasLog.txt");
+        bool sas_real_time_tx = false;
+        string sas_periodic_msg = "";
         public string testFile = Path.Combine(Application.StartupPath, "TSR_run_Log.txt");
         //initialize test script variables
         public SortedList<string, string> dynamicVariables = new SortedList<string, string>();
@@ -1218,6 +1220,30 @@ namespace WindowsApplication1
                 if (SasAutoCheckBox.Checked)
                 {
                     string sasText = string.Empty;
+                    if (sas_real_time_tx)
+                    {
+                        //send selected game
+                        if (text.StartsWith("01 FF 7E"))
+                            sasText = "55";
+                        //send game configuration
+                        else if (text.StartsWith("LP RX<= 01 55"))
+                        {
+                            string selectedGame = text.Substring(14, 5);
+                            sasText = "53 " + selectedGame;
+                        }
+                        //send total number of games enabled
+                        else if (text.StartsWith("LP RX<= 01 53"))
+                            sasText = "51";
+                        //get card info
+                        else if (text.Contains("01 FF 87 AB 55"))
+                            sasText = "8E";
+                        //send total coin in meter
+                        else if (text.Contains("01 FF 8B"))
+                            sasText = "11";
+                        //aft lock interrogate
+                        else if (text.StartsWith("LP RX<= 01 9A"))
+                            sasText = "74 FF 00 00 00";
+                    }
                     //ticket printed
                     if (text.StartsWith("GP RX<= 3D\r") || text.StartsWith("LP RX<= " + Int16.Parse(sasAddressTextBox.Text).ToString("X2") + " FF 3D"))
                         sasText = "4D 00";
@@ -1386,8 +1412,27 @@ namespace WindowsApplication1
         /// <param name="e">Event Argument</param>
         private void timer2_Tick(object sender, EventArgs e)
         {
-
-            if (ConnectedEGMsListView.SelectedItems.Count > 0 && ConnectedEGMsListView.SelectedItems[0].SubItems[3].Text != "offLine")
+            //send periodic sas message
+            if (isEnabled && sas_periodic_msg != "")
+            {
+                try
+                {
+                    string sasTxText = sas_periodic_msg;
+                    sasCommPort.TxLPCommand(ConvertMe.StringCommandToByteArray(sasTxText), sasAddressTextBox.Text);
+                    if (showSasTxCheckBox.Checked)
+                    {
+                        sasTxText = ConvertMe.ByteArrayCommandToString(sasCommPort.PrepareTxLPCommand(ConvertMe.StringCommandToByteArray(sasTxText)));
+                        sasTxText = "TX=> " + sasTxText + "\n";
+                        SetText(sasTxText);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    
+                }
+            }
+            //send g2s progressive message
+            else if (ConnectedEGMsListView.SelectedItems.Count > 0 && ConnectedEGMsListView.SelectedItems[0].SubItems[3].Text != "offLine")
                 try
                 {
                     string egmId = ConnectedEGMsListView.SelectedItems[0].SubItems[0].Text;
@@ -6600,11 +6645,26 @@ setupTrial = true;
                     case "SAS ON/OFF":
                         string sasFlag = replaceVariables(input1);
                         string sasPort = replaceVariables(input2);
+                        string sasBE2 = replaceVariables(input3);
+                        string sasPeriodic = replaceVariables(input4);
                         try
                         {
                             if (sasPort == "")
                                 sasPort = sasCommComboBox.Text;
-                            if (!isEnabled || sasFlag == "ON")
+                            if (sasBE2 == "BE2")
+                            {
+                                if (sasFlag == "ON")
+                                {
+                                    sas_real_time_tx = true;
+                                    sas_periodic_msg = "9A 00 00";
+                                }
+                                else
+                                {
+                                    sas_real_time_tx = false;
+                                }
+
+                            }
+                            else if (!isEnabled || sasFlag == "ON")
                             {
                                 if (isEnabled)
                                 {
@@ -6620,6 +6680,8 @@ setupTrial = true;
                                 sasConnectButton.Enabled = false;
                                 listView1.SelectedItems[0].SubItems[8].Text = sasPort + " is now connected.";
                                 isEnabled = true;
+                                if (sasPeriodic != "")
+                                    sas_periodic_msg = sasPeriodic;
                             }
                             else
                             {
