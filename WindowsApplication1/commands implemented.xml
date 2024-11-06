@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <commandsImplemented>
+  <class schemaFileName="g2sADR.xsd" namespace="g2sADR" name="adr">
+    <command namespace="g2sADR" name="setAdrState" />
+    <command namespace="g2sADR" name="getAdrStatus" />
+    <command namespace="g2sADR" name="getAdrProfile" />
+    <command namespace="g2sADR" name="createAdrData" />
+    <command namespace="g2sADR" name="deleteAdrData" />
+    <command namespace="g2sADR" name="getAdrDataStatus" />
+    <command namespace="g2sADR" name="getAdrDataList" />
+    <command namespace="g2sADR" name="getAdrDataLogStatus" />
+    <command namespace="g2sADR" name="getAdrDataLog" />
+  </class>
   <class schemaFileName="g2sBonus.xsd" namespace="g2s" name="bonus">
     <command namespace="g2s" name="bonusActivity" />
     <command namespace="g2s" name="cancelBonusAward" />

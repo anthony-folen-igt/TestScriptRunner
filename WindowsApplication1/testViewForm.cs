@@ -454,8 +454,8 @@ namespace WindowsApplication1
                     dataGridView1.Columns[2].ToolTipText = "Toggles SAS communication OFF and ON";
                     dataGridView1.Columns[4].ToolTipText = "*Optional: state (ON,OFF,\"\") \r\n if left empty this toggles the current state";
                     dataGridView1.Columns[5].ToolTipText = "*Optional: serial port (COM1,COM2)";
-                    dataGridView1.Columns[6].ToolTipText = "not used - n/a";
-                    dataGridView1.Columns[7].ToolTipText = "not used - n/a";
+                    dataGridView1.Columns[6].ToolTipText = "*Optional: ";
+                    dataGridView1.Columns[7].ToolTipText = "*Optional: Periodic sas message to send";
                     break;
                 case "FILTER ON/OFF":
                     dataGridView1.Columns[0].ToolTipText = "Available Results:  Setup";

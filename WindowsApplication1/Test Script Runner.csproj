@@ -711,6 +711,9 @@
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
     <Compile Include="XmlSorter.cs" />
+    <None Include="schemas\g2sADR.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="schemas\g2sBonus.xsd">
       <SubType>Designer</SubType>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

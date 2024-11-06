@@ -1,5 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <all checkBoxState="Checked">
+  <class name="g2sADR:adr" checkBoxState="Checked">
+    <pair request="g2sADR:adrDataStatus" response="g2sADR:adrDataStatusAck" checkBoxState="Checked" />
+  </class>
   <class name="g2s:bonus" checkBoxState="Checked">
     <pair request="g2s:commitBonus" response="g2s:commitBonusAck" checkBoxState="Checked" />
     <pair request="igtEBG:getSeePays" response="igtEBG:seePays" checkBoxState="Checked" />

@@ -420,7 +420,7 @@ namespace WindowsApplication1
                 string nsUri = classNodes[i].NamespaceURI;
                 string prefix = classNodes[i].Prefix;
                 string cmd = classNodes[i].ChildNodes[0].LocalName;
-                bool sendSetKeepAlive = true;
+                //bool sendSetKeepAlive = true;
                 egmSessionId = classNodes[i].Attributes["g2s:sessionId"] != null ? System.Convert.ToInt32(classNodes[i].Attributes["g2s:sessionId"].Value) : 0;
                 string cmdId = classNodes[i].Attributes["g2s:commandId"].Value;
                 deviceId = classNodes[i].Attributes["g2s:deviceId"].Value;
@@ -1037,7 +1037,7 @@ namespace WindowsApplication1
 
                     // editable responses
                     default:
-                        //bool sendSetKeepAlive = false;
+                        bool sendSetKeepAlive = false;
                         if (cls == "communications")
                         {
                             switch (cmd)
@@ -1070,8 +1070,8 @@ namespace WindowsApplication1
                                         // addId(descriptor.Attributes["g2s:deviceClass"].Value.Substring(descriptor.Attributes["g2s:deviceClass"].Value.IndexOf("_") + 1), descriptor.Attributes["g2s:deviceId"].Value);
                                         if (descriptor.Attributes["g2s:deviceClass"] != null && descriptor.Attributes["g2s:deviceId"] != null)
                                           addId(descriptor.Attributes["g2s:deviceClass"].Value.Substring(4), descriptor.Attributes["g2s:deviceId"].Value);
-                                        //if (descriptor.Attributes["g2s:productName"] != null && (descriptor.Attributes["g2s:productName"].Value == "UC" || descriptor.Attributes["g2s:productName"].Value == "EBP"))
-                                            //sendSetKeepAlive = true;
+                                        if (descriptor.Attributes["g2s:productName"] != null && (descriptor.Attributes["g2s:productName"].Value == "UC" || descriptor.Attributes["g2s:productName"].Value == "EBP"))
+                                            sendSetKeepAlive = true;
 
                                     }
                                     foreach (string className in commandsImplemented.Keys)
@@ -2005,10 +2005,23 @@ namespace WindowsApplication1
         /// <returns>eventText</returns>
         private string eventText(string eventCode) {
             switch (eventCode) {
+                #region adr event codes
+                case "G2S_ADE001": return "Device Disabled by EGM";
+                case "G2S_ADE002": return "Device Not Disabled by EGM";
+                case "G2S_ADE003": return "Device Disabled by Host";
+                case "G2S_ADE004": return "Device Not Disabled by Host";
+                case "G2S_ADE005": return "Device Configuration Changed by Host";
+                case "G2S_ADE006": return "Device Configuration Changed by Operator";
+                case "G2S_ADE101": return "ADR Data Capture Created";
+                case "G2S_ADE102": return "ADR Data Capture Deleted";
+                case "G2S_ADE103": return "ADR Data Capture Available";
+                case "G2S_ADE104": return "ADR Data Capture Aborted";
+                #endregion
                 #region g2sMessage event codes
                 case "G2S_APE001": return "At Least One Syntax/Semantic Command Error";
                 case "G2S_APE002": return "Invalid sessionId Received In Response";
                 #endregion
+
                 #region bonus event codes
                 case "G2S_BNE001": return "Device Disabled by EGM";
                 case "G2S_BNE002": return "Device Enabled by EGM";

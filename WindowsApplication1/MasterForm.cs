@@ -186,9 +186,10 @@ namespace WindowsApplication1
          * 2.40 updated latest egm api, added pass on failure logic to the g2s message store test type, updated matrix web service 
          * 2.41 added asyncrhonous pad send via script file
          * 2.42 added to github, added sas be2 and ability to send periodic sas messages
+         * 2.43 added G2S ADR support
         */
         #endregion
-        private const string TSR_Version = "2.42";  
+        private const string TSR_Version = "2.43";  
         // Create warning sound object
         public SoundPlayer[] warningSound = new SoundPlayer[4];
         // Declare Excel Application object to compiler will recognize it
@@ -1216,8 +1217,26 @@ namespace WindowsApplication1
                 {
                     sasWriter.WriteLine(DateTime.Now.ToString("MM/dd/yyyy hh:mm:ss.fff tt") + "|" + text);
                 }
-                //auto reply code;
-                if (SasAutoCheckBox.Checked)
+
+                //store sas variables
+                try
+                {
+                    bool storeResult = false;
+                    if (text.StartsWith("LP RX<= " + Int16.Parse(sasAddressTextBox.Text).ToString("X2") + " 74 23"))
+                    {
+                        string assetNumber = text.Substring(17, 11);
+                        string cashable = text.Substring(44, 14);
+                        string restricted = text.Substring(59, 14);
+                        string nonRestricted = text.Substring(74, 14);
+                        storeResult = storeVariables("varAftLockAsset,varAftLockCashable,varAftLockRestricted,varAftLockNonRestricted", assetNumber + "," + cashable + "," + restricted + "," + nonRestricted, ",");
+
+                    }
+                }                        
+                catch
+                { }
+
+            //auto reply code;
+            if (SasAutoCheckBox.Checked)
                 {
                     string sasText = string.Empty;
                     if (sas_real_time_tx)
@@ -4802,7 +4821,7 @@ if (!egmInterface.Configure.Network.AutoDetectNetworkSettings)
     egmInterface.Configure.Network.Netmask = "varHostNetmask";
     egmInterface.Configure.Network.BroadcastAddress = "varHostBroadcast";
     egmInterface.Configure.Network.DNS1 = "varHostDns1";
-    
+
 }
 
 
