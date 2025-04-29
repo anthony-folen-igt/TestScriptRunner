@@ -186,7 +186,7 @@ namespace WindowsApplication1
          * 2.40 updated latest egm api, added pass on failure logic to the g2s message store test type, updated matrix web service 
          * 2.41 added asyncrhonous pad send via script file
          * 2.42 added to github, added sas be2 and ability to send periodic sas messages
-         * 2.43 added G2S ADR support
+         * 2.43 added G2S ADR support, audit, added ability to send pad commands to multiple egms
         */
         #endregion
         private const string TSR_Version = "2.43";  
@@ -1271,6 +1271,9 @@ namespace WindowsApplication1
                     //handpay pending
                     else if (text.StartsWith("GP RX<= 51\r") || text.StartsWith("LP RX<= " + Int16.Parse(sasAddressTextBox.Text).ToString("X2") + " FF 51"))
                         sasText = "1B";
+                    //progressive hit
+                    else if (text.StartsWith("GP RX<= 56\r") || text.StartsWith("LP RX<= " + Int16.Parse(sasAddressTextBox.Text).ToString("X2") + " FF 56"))
+                        sasText = "85";
                     //system validation
                     else if (text.StartsWith("GP RX<= 57\r") || text.StartsWith("LP RX<= " + Int16.Parse(sasAddressTextBox.Text).ToString("X2") + " FF 57"))
                         sasText = "57";
@@ -1437,7 +1440,11 @@ namespace WindowsApplication1
                 try
                 {
                     string sasTxText = sas_periodic_msg;
-                    sasCommPort.TxLPCommand(ConvertMe.StringCommandToByteArray(sasTxText), sasAddressTextBox.Text);
+                    // use address 0 for progressive broadcasts
+                    /*if (sasTxText.StartsWith("80") || sasTxText.StartsWith("86") || sasTxText.StartsWith("7A"))
+                        sasCommPort.TxLPCommand(ConvertMe.StringCommandToByteArray(sasTxText), "0");
+                    else*/
+                        sasCommPort.TxLPCommand(ConvertMe.StringCommandToByteArray(sasTxText), sasAddressTextBox.Text);
                     if (showSasTxCheckBox.Checked)
                     {
                         sasTxText = ConvertMe.ByteArrayCommandToString(sasCommPort.PrepareTxLPCommand(ConvertMe.StringCommandToByteArray(sasTxText)));
@@ -2683,111 +2690,77 @@ namespace WindowsApplication1
                         {
                             input1 = replaceVariables(input1);
                             input2 = replaceVariables(input2);
-                            string portName = replaceVariables(input3);
+                            string[] padEgms = replaceVariables(input3).Split(',');
                             string padDelim = replaceVariables(input4);
                             string padSocket = "";
-                            if (padDelim == "")
-                                padDelim = ",";
-
-                            else if (padDelim == "LineEnd")
+                            foreach (string portName in padEgms)
                             {
-                                padDelim = "\n";
-                                input1 = input1.Replace("\r", "");
-                            }
+                                if (padDelim == "")
+                                    padDelim = ",";
 
-                            // check for specified port
-                            if (portName == "")
-                            {
-                                if (padEtherCheckBox.Checked)
+                                else if (padDelim == "LineEnd")
                                 {
-                                    portName = padIpsComboBox.Text;
-                                    padSocket = portName + ":" + etherPadPortTextBox.Text;
+                                    padDelim = "\n";
+                                    input1 = input1.Replace("\r", "");
                                 }
-                                else
-                                    portName = padCommComboBox.Text;
-                            }
-                            // check if an ip address
-                            else if (portName.Contains("."))
-                            {
-                                if (portName.Contains(":"))
-                                {
-                                    padSocket = portName;
-                                    string[] egmUriSegments = portName.Split(':');
-                                    portName = egmUriSegments[0];
-                                    etherPadPortTextBox.Text = egmUriSegments[1];
-                                }
-                                else
-                                    padSocket = portName + ":" + etherPadPortTextBox.Text;
 
-                                padIpsComboBox.Text = portName;
-                            }
-                            // add port if it doesn't exist
-                            else if (!port.ContainsKey(portName))
-                            {
-                                SerialPort sPort = new SerialPort();
-                                addPort(portName, sPort);
-                            }
-                            //if the current ip cannot be pinged fail the test
-                            if (padEtherCheckBox.Checked && portName.Contains(".") && !padServer.pingSuccess(portName))
-                            {
-                                listView1.SelectedItems[0].SubItems[8].Text = padIpsComboBox.Text + " could not be reached.";
-                                setupTrial = false;
-                                padServer.closeSocket(padSocket);
-                            }
-                            else if (padDelim == "Symbols")
-                            {
-                                input1 = input1.Replace("\r", "").Replace("\n", ((char)167).ToString());
-                                string[] padArray = input1.Split((char)167);
-                                foreach (string pad in padArray)
+                                // check for specified port
+                                if (portName == "")
                                 {
-                                    string arg = pad;
-                                    if (arg.Contains(";"))
-                                        arg = arg.Substring(0, arg.IndexOf(';'));
-
-                                    //Check for delay between sending commands
-                                    if (arg.StartsWith("Delay(") || arg.StartsWith("delay("))
+                                    if (padEtherCheckBox.Checked)
                                     {
-                                        string delayValue = arg.Replace("Delay(", "").Replace("delay(", "").Replace(")", "");
-                                        Thread.Sleep(Int32.Parse(delayValue));
+                                        //portName = padIpsComboBox.Text;
+                                        padSocket = padIpsComboBox.Text + ":" + etherPadPortTextBox.Text;
                                     }
-                                    //Send the command
+                                    else
+                                        //portName = padCommComboBox.Text;
+                                        padSocket = padCommComboBox.Text;
+                                }
+                                // check if an ip address
+                                else if (portName.Contains("."))
+                                {
+                                    if (portName.Contains(":"))
+                                    {
+                                        padSocket = portName;
+                                        string[] egmUriSegments = portName.Split(':');
+                                        //portName = egmUriSegments[0];
+                                        etherPadPortTextBox.Text = egmUriSegments[1];
+                                        padIpsComboBox.Text = egmUriSegments[0];
+                                    }
                                     else
                                     {
-                                        //send command via ethernet
-                                        if (padEtherCheckBox.Checked && portName.Contains("."))
-                                            setupTrial = padServer.padTcpSend(padSocket, arg.Trim() + "\r\n");
-                                        //send command via serial port
-                                        else
-                                            port[portName].Write(arg.Trim() + "\r\n");
+                                        padSocket = portName + ":" + etherPadPortTextBox.Text;
+                                        padIpsComboBox.Text = portName;
                                     }
                                 }
-                            }
-                            else
-                            {
-                                if (File.Exists(input1))
+                                // add port if it doesn't exist
+                                else if (!port.ContainsKey(padSocket))
                                 {
-                                    StreamReader padScript = new StreamReader(input1);
-                                    string line;
-                                    while ((line = padScript.ReadLine()) != null)
-                                    {
-                                        padServer.timerCommands.Add(line);
-          ;                         }
-                                    setupTrial = padServer.padTcpSend(padSocket, "sendingScript");
+                                    SerialPort sPort = new SerialPort();
+                                    addPort(padSocket, sPort);
                                 }
-                                else
-                                { 
-                                    input1 = input1.Replace(padDelim, ((char)167).ToString());
+
+                                //if the current ip cannot be pinged fail the test
+                                if (padEtherCheckBox.Checked && portName.Contains(".") && !padServer.pingSuccess(portName))
+                                {
+                                    listView1.SelectedItems[0].SubItems[8].Text = padIpsComboBox.Text + " could not be reached.";
+                                    setupTrial = false;
+                                    padServer.closeSocket(padSocket);
+                                }
+                                else if (padDelim == "Symbols")
+                                {
+                                    input1 = input1.Replace("\r", "").Replace("\n", ((char)167).ToString());
                                     string[] padArray = input1.Split((char)167);
-                                    int count = padArray.Length;
-                                    int current = 0;
                                     foreach (string pad in padArray)
                                     {
-                                        current++;
-                                        progressBar1.Value = 100 * current / count;
+                                        string arg = pad;
+                                        if (arg.Contains(";"))
+                                            arg = arg.Substring(0, arg.IndexOf(';'));
+
                                         //Check for delay between sending commands
-                                        if (pad.StartsWith("Delay(") || pad.StartsWith("delay("))
+                                        if (arg.StartsWith("Delay(") || arg.StartsWith("delay("))
                                         {
-                                            string delayValue = pad.Replace("Delay(", "").Replace("delay(", "").Replace(")", "");
+                                            string delayValue = arg.Replace("Delay(", "").Replace("delay(", "").Replace(")", "");
                                             Thread.Sleep(Int32.Parse(delayValue));
                                         }
                                         //Send the command
@@ -2795,27 +2768,68 @@ namespace WindowsApplication1
                                         {
                                             //send command via ethernet
                                             if (padEtherCheckBox.Checked && portName.Contains("."))
-                                            {
-                                                setupTrial = padServer.padTcpSend(padSocket, pad + "\r\n");
-                                                if (pad == "reboot")
-                                                    padServer.closeSocket(padSocket);
-                                            }
+                                                setupTrial = padServer.padTcpSend(padSocket, arg.Trim() + "\r\n");
                                             //send command via serial port
                                             else
-                                                port[portName].Write(pad + "\r\n");
+                                                port[padSocket].Write(arg.Trim() + "\r\n");
                                         }
                                     }
                                 }
-                            }
-                            // if command 2 is populated send the next pad command
-                            if (input2 != "")
-                            {
-                                //send command via ethernet
-                                if (padEtherCheckBox.Checked && portName.Contains("."))
-                                    setupTrial = padServer.padTcpSend(padSocket, replaceVariables(input2) + "\r\n");
-                                //send command via serial port
                                 else
-                                    port[portName].Write(replaceVariables(input2) + "\r\n");
+                                {
+                                    if (File.Exists(input1))
+                                    {
+                                        StreamReader padScript = new StreamReader(input1);
+                                        string line;
+                                        while ((line = padScript.ReadLine()) != null)
+                                        {
+                                            padServer.timerCommands.Add(line);
+                                        }
+                                        setupTrial = padServer.padTcpSend(padSocket, "sendingScript");
+                                    }
+                                    else
+                                    {
+                                        input1 = input1.Replace(padDelim, ((char)167).ToString());
+                                        string[] padArray = input1.Split((char)167);
+                                        int count = padArray.Length;
+                                        int current = 0;
+                                        foreach (string pad in padArray)
+                                        {
+                                            current++;
+                                            progressBar1.Value = 100 * current / count;
+                                            //Check for delay between sending commands
+                                            if (pad.StartsWith("Delay(") || pad.StartsWith("delay("))
+                                            {
+                                                string delayValue = pad.Replace("Delay(", "").Replace("delay(", "").Replace(")", "");
+                                                Thread.Sleep(Int32.Parse(delayValue));
+                                            }
+                                            //Send the command
+                                            else
+                                            {
+                                                //send command via ethernet
+                                                if (padEtherCheckBox.Checked && padSocket.Contains("."))
+                                                {
+                                                    setupTrial = padServer.padTcpSend(padSocket, pad + "\r\n");
+                                                    if (pad == "reboot")
+                                                        padServer.closeSocket(padSocket);
+                                                }
+                                                //send command via serial port
+                                                else
+                                                    port[padSocket].Write(pad + "\r\n");
+                                            }
+                                        }
+                                    }
+                                }
+                                // if command 2 is populated send the next pad command
+                                if (input2 != "")
+                                {
+                                    //send command via ethernet
+                                    if (padEtherCheckBox.Checked && portName.Contains("."))
+                                        setupTrial = padServer.padTcpSend(padSocket, replaceVariables(input2) + "\r\n");
+                                    //send command via serial port
+                                    else
+                                        port[padSocket].Write(replaceVariables(input2) + "\r\n");
+                                }
                             }
                         }
                         catch (InvalidOperationException)
@@ -8496,14 +8510,17 @@ setupTrial = true;
                     resultFile = false;
                     myExcelApp.Quit();
                 }
-                catch { }
+                catch 
+                {
+                }
             }
             //close the alternate excel app if not used
             if (otherExcelApp != null)
             {
-                Excel.Workbooks wbs = otherExcelApp.Workbooks;
                 try
                 {
+                    Excel.Workbooks wbs = otherExcelApp.Workbooks;
+
                     if (wbs.Count < 1)
                     {
                         GC.Collect();
@@ -8511,26 +8528,18 @@ setupTrial = true;
                         Marshal.ReleaseComObject(wbs);
                         Marshal.ReleaseComObject(otherExcelApp);
                     }
+                    if (otherExcelApp.UserControl)
+                    {
+                        foreach (Excel.Workbook wb in wbs)
+                        {
+                            wb.Save();
+                        }
+                            otherExcelApp.Quit();
+                     }
                 }
                 catch 
                 {
-                    try
-                    {
-                        if (otherExcelApp.UserControl)
-                        {
-                            foreach (Excel.Workbook wb in wbs)
-                            {
-                                wb.Save();
-                            }
-                            otherExcelApp.Quit();
-                        }
-                    }
-                    catch 
-                    {
-                        MessageBox.Show("Could not close all excel applications");
-                    }
                 }
-
             }
 
         }

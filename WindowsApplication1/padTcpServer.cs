@@ -96,6 +96,8 @@ namespace WindowsApplication1
         {
             try
             {
+                if (ipAddress.Contains(":"))
+                    ipAddress = ipAddress.Split(':')[0];
                 Ping pingSender = new Ping();
                 PingOptions options = new PingOptions();
                 options.DontFragment = true;
@@ -117,7 +119,7 @@ namespace WindowsApplication1
                 }
                 else
                 {
-                    mainForm.setPadText("Could Not Reach: " + ipAddress + "\r\n");
+                    mainForm.setPadText("Could Not Ping: " + ipAddress + "\r\n");
                     return false;
                 }
             }

@@ -66,9 +66,17 @@ namespace WindowsApplication1
 
         //-----------------------------------------
         // Digitally sign XML
+        /// UPDATING EXPIRED CERTIFICATES
+        /// 1. Copy "DevCertificate_SHA2(exp xx-xx-xxx).zip (2048-bit)(exp xx-xx-20xx).zip" from "https://igt-casinosystems.atlassian.net/wiki/spaces/PPA/pages/28114993/License+Support+Files"
+        /// 2. Install PFX onto computer by double clicking and following instructions; make exportable; password in txt file in zip above
+        /// 3. Using certmgr.msc, find "sbX Signing Certificate (Dev FYxx)", right-click, all tasks, export .CER file as DER encoded binary X.509; use same name as current license;
+        /// 4. Update password in certPass variable in SignDocument() in LicensePayload.cs
+        /// 5. Update licensing instructions document (open in word, make editable, change password, save as pdf)
+        /// 6. rename original .pfx file from step 1 to IGT_Licensing_TestCer.pfx (this step may also be done in step 1, but didn't try)
+        /// 7. Place .cer, .pfx, and instructions in root directly of Test Script Runner and/or this project
         public void SignDocument(XmlDocument signThisXml)
         {
-            string certPass = "MBTECw79";
+            string certPass = "D1071CCN";
             string insertAfterNode = nsPrefix + ":nonce";
 
             #region strip Signature nodes
