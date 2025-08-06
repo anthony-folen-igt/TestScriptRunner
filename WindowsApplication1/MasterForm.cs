@@ -187,9 +187,10 @@ namespace WindowsApplication1
          * 2.41 added asyncrhonous pad send via script file
          * 2.42 added to github, added sas be2 and ability to send periodic sas messages
          * 2.43 added G2S ADR support, audit, added ability to send pad commands to multiple egms
+         * 2.44 add support for remote master reset events and masterResetStatus response, added adr game analytics extension
         */
         #endregion
-        private const string TSR_Version = "2.43";  
+        private const string TSR_Version = "2.44";  
         // Create warning sound object
         public SoundPlayer[] warningSound = new SoundPlayer[4];
         // Declare Excel Application object to compiler will recognize it
@@ -2783,7 +2784,10 @@ namespace WindowsApplication1
                                         string line;
                                         while ((line = padScript.ReadLine()) != null)
                                         {
-                                            padServer.timerCommands.Add(line);
+                                            string[] commands = line.Split(';');
+                                            if (commands[0] != "")
+                                                foreach(string c in commands)
+                                                  padServer.timerCommands.Add(c); 
                                         }
                                         setupTrial = padServer.padTcpSend(padSocket, "sendingScript");
                                     }

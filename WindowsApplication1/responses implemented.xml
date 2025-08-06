@@ -8,8 +8,7 @@
     <pair request="igtEBG:getSeePays" response="igtEBG:seePays" checkBoxState="Checked" />
   </class>
   <class name="g2s:cabinet" checkBoxState="Checked">
-    <pair request="GtkMR:masterResetStatus" response="GtkMR:masterResetStatusAck" checkBoxState="Checked" />
-    <pair request="gtk:masterResetStatus" response="gtk:masterResetStatusAck" checkBoxState="Checked" />
+    <pair request="g2s:masterResetStatus" response="GtkMR:masterResetStatusAck" checkBoxState="Checked" />
   </class>
   <class name="g2s:central" checkBoxState="Checked">
     <pair request="g2s:getCentralOutcome" response="g2s:centralOutcome" checkBoxState="Checked" />

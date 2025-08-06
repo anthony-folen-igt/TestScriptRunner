@@ -1069,7 +1069,7 @@ namespace WindowsApplication1
                                     {
                                         // addId(descriptor.Attributes["g2s:deviceClass"].Value.Substring(descriptor.Attributes["g2s:deviceClass"].Value.IndexOf("_") + 1), descriptor.Attributes["g2s:deviceId"].Value);
                                         if (descriptor.Attributes["g2s:deviceClass"] != null && descriptor.Attributes["g2s:deviceId"] != null)
-                                          addId(descriptor.Attributes["g2s:deviceClass"].Value.Substring(4), descriptor.Attributes["g2s:deviceId"].Value);
+                                            addId(descriptor.Attributes["g2s:deviceClass"].Value.Substring(4), descriptor.Attributes["g2s:deviceId"].Value);
                                         if (descriptor.Attributes["g2s:productName"] != null && (descriptor.Attributes["g2s:productName"].Value == "UC" || descriptor.Attributes["g2s:productName"].Value == "EBP"))
                                             sendSetKeepAlive = true;
 
@@ -1099,8 +1099,9 @@ namespace WindowsApplication1
                                 }
                             }
 
-                        }/*
-                        else if (cls == "eventHandler")
+                        }
+
+                        /*else if (cls == "eventHandler")
                         {
                             XmlNode cmdNode = classNodes[i].ChildNodes[0];
                             if (cmd == "eventReport")
@@ -1325,6 +1326,22 @@ namespace WindowsApplication1
                                 tempAttribute.Value = xNodeRxd.Attributes["igtRemoteAdjust:adjustmentId"] != null
                                 ? xNodeRxd.Attributes["igtRemoteAdjust:adjustmentId"].Value
                                 : string.Empty;
+                        }
+                        //cabinet.masterResetStatusAck
+                        else if (tempAttribute.LocalName == "requestId")
+                        {
+                            tempAttribute.Value = xNodeRxd.Attributes["ns1:requestId"] != null
+                                ? xNodeRxd.Attributes["ns1:requestId"].Value
+                                : "-2";
+                            if (tempAttribute.Value == "-2")
+                                tempAttribute.Value = xNodeRxd.Attributes["GtkMR:requestId"] != null
+                                ? xNodeRxd.Attributes["GtkMR:requestId"].Value
+                                : "-1";
+                            if (tempAttribute.Value == "-1")
+                                tempAttribute.Value = xNodeRxd.Attributes["g2s:requestId"] != null
+                                ? xNodeRxd.Attributes["g2s:requestId"].Value
+                                : "1";
+                            //MessageBox.Show(tempAttribute.Value);
                         }
                         // voucher.validationData.deleteCurrent
                         else if (tempAttribute.LocalName == "deleteCurrent")
@@ -2107,6 +2124,14 @@ namespace WindowsApplication1
                 case "GTK_CBE002": return "EGM Sets Operating Hours";
                 case "GTK_CBE003": return "Operating Hours Expired";
                 case "GTK_CBE004": return "Operating Hours Enabled";
+                case "GTK_CBE005": return "Master Reset Pending";
+                case "GTK_CBE006": return "Master Reset Authorized";
+                case "GTK_CBE007": return "Master Reset Started";
+                case "GTK_CBE008": return "Master Reset Aborted";
+                case "GTK_CBE009": return "Master Reset Cancelled";
+                case "GTK_CBE010": return "Master Reset Waiting for Authorization";
+                case "GTK_CBE011": return "Host Authorization Received";
+                case "GTK_CBE012": return "Master Reset Time-Out";
                 #endregion 
                 #region central event condes
                 case "G2S_CLE001": return "Device Disabled by EGM";
