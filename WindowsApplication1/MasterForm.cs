@@ -472,7 +472,7 @@ namespace WindowsApplication1
             warningSound[0] = new SoundPlayer(Properties.Resources.doh);
             warningSound[1] = new SoundPlayer(Properties.Resources.umdoh);
             warningSound[2] = new SoundPlayer(Properties.Resources.doheth);
-            //userName = Environment.UserName;
+
             if (Environment.UserName.ToUpper() == "CONWAYF") 
                 warningSound[3] = new SoundPlayer(Properties.Resources.franks);
             else
