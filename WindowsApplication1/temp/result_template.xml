@@ -14,6 +14,7 @@
   <ProgressiveAllowed>varSummaryProgAllowed</ProgressiveAllowed>
   <GamebleAllowed>varSummarySecondaryAllowed</GamebleAllowed>
   <SupportedLanguages>varSummaryLanguageOptions</SupportedLanguages>
+  <CustomThemeOptions>varSummaryCustomThemeOptions</CustomThemeOptions>
   <TestFiVersion>varSummaryFiVersion</TestFiVersion>
   <Os>varSummaryOs</Os>
   <Bios>varSummaryBios</Bios>

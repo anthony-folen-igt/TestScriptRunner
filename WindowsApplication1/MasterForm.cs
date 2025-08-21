@@ -5808,6 +5808,8 @@ setupTrial = true;
                                         {
                                             if (endAddress == -1)
                                                 endAddress = fs.Length;
+                                            if (!Directory.Exists(@"c:\temp"))
+                                                Directory.CreateDirectory(@"c:\temp");
                                             string path = @"c:\temp\tempFile.bin";
                                             if (File.Exists(path))
                                                 File.Delete(path);
