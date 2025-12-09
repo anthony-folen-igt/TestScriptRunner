@@ -188,9 +188,10 @@ namespace WindowsApplication1
          * 2.42 added to github, added sas be2 and ability to send periodic sas messages
          * 2.43 added G2S ADR support, audit, added ability to send pad commands to multiple egms
          * 2.44 add support for remote master reset events and masterResetStatus response, added adr game analytics extension
+         * 2.45 fixed an issue with the hextodecimal equation to support long integers, updated md5, sha1, and sha256 equations to allow offsets larger than the file size (use min/max for start/endOffset instead)
         */
         #endregion
-        private const string TSR_Version = "2.44";  
+        private const string TSR_Version = "2.45";  
         // Create warning sound object
         public SoundPlayer[] warningSound = new SoundPlayer[4];
         // Declare Excel Application object to compiler will recognize it
@@ -5345,7 +5346,7 @@ setupTrial = true;
                                         string[] decVals = decVal.Split(',');
                                         string hexVals = "";
                                         foreach (string val in decVals)
-                                            hexVals += Int32.Parse(val).ToString("X2") + ",";
+                                            hexVals += Int64.Parse(val).ToString("X2") + ",";
 
                                         hexVals = hexVals.Substring(0, hexVals.Length - 1);
                                         //listView1.SelectedItems[0].SubItems[8].Text = hexVals;
@@ -5353,7 +5354,7 @@ setupTrial = true;
                                     }
                                     else
                                     {
-                                        string hexVal = Int32.Parse(decVal).ToString("X2");
+                                        string hexVal = Int64.Parse(decVal).ToString("X2");
                                         //listView1.SelectedItems[0].SubItems[8].Text = hexVal;
                                         setupTrial = storeVariables(varData, hexVal, ",");
                                     }
@@ -5966,26 +5967,22 @@ setupTrial = true;
                                     long EndOffset = Int64.Parse(endOffset);
                                     if (StartOffset > stream.Length)
                                     {
-                                        listView1.SelectedItems[0].SubItems[8].Text = offsets[0] + " is Greater Than File Size: " + stream.Length.ToString();
-                                        stream.Close();
-                                        setupTrial = false;
+                                        listView1.SelectedItems[0].SubItems[8].Text = offsets[0] + " is Greater Than File Size: " + stream.Length.ToString() + "... using min value";
+                                        StartOffset = 0;
                                     }
-                                    else if (EndOffset > stream.Length)
+                                    if (EndOffset > stream.Length)
                                     {
-                                        listView1.SelectedItems[0].SubItems[8].Text = endOffset + " is Greater Than File Size: " + stream.Length.ToString();
-                                        stream.Close();
-                                        setupTrial = false;
+                                        listView1.SelectedItems[0].SubItems[8].Text = endOffset + " is Greater Than File Size: " + stream.Length.ToString() + "... using max value";
+                                        EndOffset = stream.Length;
                                     }
-                                    else
-                                    {
-                                        Thread t = new Thread(
-                                            delegate() { hasher.ComputeHash(null, stream, progressBar1, StartOffset, EndOffset); }
+
+                                    Thread t = new Thread(
+                                      delegate() { hasher.ComputeHash(null, stream, progressBar1, StartOffset, EndOffset); }
                                             //delegate() { hasher.ComputeHash(stream, progressBar1, Int64.Parse(offsets[0]), Int64.Parse(endOffset)); }
-                                            );
-                                        t.Start();
-                                        t.Join();
-                                        setupTrial = storeVariables(input4, hasher.ToString(), "");
-                                    }
+                                        );
+                                    t.Start();
+                                    t.Join();
+                                    setupTrial = storeVariables(input4, hasher.ToString(), "");
                                     stream.Close();
                                 }
                                 catch (Exception sha1Exception)
@@ -6022,26 +6019,22 @@ setupTrial = true;
 
                                     if (StartOffset > stream.Length)
                                     {
-                                        listView1.SelectedItems[0].SubItems[8].Text = offsets[0] + " is Greater Than File Size: " + stream.Length.ToString();
-                                        stream.Close();
-                                        setupTrial = false;
+                                        listView1.SelectedItems[0].SubItems[8].Text = offsets[0] + " is Greater Than File Size: " + stream.Length.ToString() + "... using min value";
+                                        StartOffset = 0;
                                     }
-                                    else if (EndOffset > stream.Length)
+                                    if (EndOffset > stream.Length)
                                     {
-                                        listView1.SelectedItems[0].SubItems[8].Text = endOffset + " is Greater Than File Size: " + stream.Length.ToString();
-                                        stream.Close();
-                                        setupTrial = false;
+                                        listView1.SelectedItems[0].SubItems[8].Text = endOffset + " is Greater Than File Size: " + stream.Length.ToString() + "... using max value";
+                                        EndOffset = stream.Length;
                                     }
-                                    else
-                                    {
-                                        Thread t = new Thread(
-                                            delegate() { hasher.ComputeHash(salt, stream, progressBar1, StartOffset, EndOffset); }
-                                            //delegate() { hasher.ComputeHash(stream, progressBar1, Int64.Parse(offsets[0]), Int64.Parse(endOffset)); }
-                                            );
-                                        t.Start();
-                                        t.Join();
-                                        setupTrial = storeVariables(input4, hasher.ToString(), "");
-                                    }
+
+                                    Thread t = new Thread(
+                                        delegate() { hasher.ComputeHash(salt, stream, progressBar1, StartOffset, EndOffset); }
+                                        //delegate() { hasher.ComputeHash(stream, progressBar1, Int64.Parse(offsets[0]), Int64.Parse(endOffset)); }
+                                        );
+                                    t.Start();
+                                    t.Join();
+                                    setupTrial = storeVariables(input4, hasher.ToString(), "");
                                     stream.Close();
                                 }
                                 catch (Exception sha1Exception)
@@ -6068,25 +6061,22 @@ setupTrial = true;
                                         long EndOffset = Int64.Parse(endOffset);
                                         if (StartOffset > stream.Length)
                                         {
-                                            listView1.SelectedItems[0].SubItems[8].Text = offsets[0] + " is Greater Than File Size: " + stream.Length.ToString();
-                                            stream.Close();
-                                            setupTrial = false;
+                                            listView1.SelectedItems[0].SubItems[8].Text = offsets[0] + " is Greater Than File Size: " + stream.Length.ToString() + "... using min value";
+                                            StartOffset = 0;
                                         }
-                                        else if (EndOffset > stream.Length)
+                                        if (EndOffset > stream.Length)
                                         {
-                                            listView1.SelectedItems[0].SubItems[8].Text = endOffset + " is Greater Than File Size: " + stream.Length.ToString();
-                                            stream.Close();
-                                            setupTrial = false;
+                                            listView1.SelectedItems[0].SubItems[8].Text = endOffset + " is Greater Than File Size: " + stream.Length.ToString() + "... using max value";
+                                            EndOffset = stream.Length;
                                         }
-                                        else 
-                                        {
-                                            Thread t = new Thread(
-                                                delegate() { hasher.ComputeHash(null, stream, progressBar1, StartOffset, EndOffset); }
-                                                );
-                                            t.Start();
-                                            t.Join();
-                                            setupTrial = storeVariables(input4, hasher.ToString(), "");
-                                        }
+
+                                        Thread t = new Thread(
+                                            delegate() { hasher.ComputeHash(null, stream, progressBar1, StartOffset, EndOffset); }
+                                            );
+                                        t.Start();
+                                        t.Join();
+                                        setupTrial = storeVariables(input4, hasher.ToString(), "");
+
                                         stream.Close();
                                     }
 
