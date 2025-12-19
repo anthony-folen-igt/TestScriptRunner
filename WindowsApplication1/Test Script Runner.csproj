@@ -61,36 +61,33 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="BighClient, Version=1.2.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\GamesAutomation\BighClient.dll</HintPath>
+    <Reference Include="bighclient">
+      <HintPath>.\bighclient.dll</HintPath>
     </Reference>
-    <Reference Include="Ciloci.Flee, Version=0.9.26.0, Culture=neutral, PublicKeyToken=c8526a021ef298ed, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClientsCore.1.0.181\lib\net\Ciloci.Flee.dll</HintPath>
+    <Reference Include="ciloci.flee">
+      <HintPath>.\ciloci.flee.dll</HintPath>
     </Reference>
-    <Reference Include="ConfigConnection, Version=1.0.4607.28740, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\ConfigConnection.dll</HintPath>
+    <Reference Include="configconnection">
+      <HintPath>.\configconnection.dll</HintPath>
     </Reference>
-    <Reference Include="CookComputing.XmlRpcV2, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClientsCore.1.0.181\lib\net\CookComputing.XmlRpcV2.dll</HintPath>
+    <Reference Include="cookcomputing.xmlrpcv2">
+      <HintPath>.\cookcomputing.xmlrpcv2.dll</HintPath>
     </Reference>
-    <Reference Include="DependencyChecker, Version=1.1.4784.28283, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\GamesAutomation\DependencyChecker.dll</HintPath>
+    <Reference Include="dependencychecker">
+      <HintPath>.\dependencychecker.dll</HintPath>
     </Reference>
     <Reference Include="DShowNET">
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\Misc\DShowNET.dll</HintPath>
     </Reference>
-    <Reference Include="EgmFactory, Version=1.1.8809.28852, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\EgmFactory.dll</HintPath>
+    <Reference Include="egmfactory">
+      <HintPath>.\egmfactory.dll</HintPath>
     </Reference>
     <Reference Include="EgmProxyUnitTests, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\EgmProxyUnitTests.dll</HintPath>
     </Reference>
-    <Reference Include="EGMTouch, Version=1.1.4716.22830, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\GamesAutomation\EGMTouch.dll</HintPath>
+    <Reference Include="egmtouch">
+      <HintPath>.\egmtouch.dll</HintPath>
     </Reference>
     <Reference Include="FrameworkEgmClientsUC, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -99,52 +96,48 @@
     <Reference Include="FrameworkEgmClientsUnitTests">
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\FrameworkEgmClientsUnitTests.dll</HintPath>
     </Reference>
-    <Reference Include="fsharp.core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <Private>True</Private>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\Misc\fsharp.core.dll</HintPath>
+    <Reference Include="fsharp.core">
+      <HintPath>.\fsharp.core.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.NUnit.Extensions, Version=1.0.4840.13228, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\GamesAutomation\IGT.NUnit.Extensions.dll</HintPath>
+    <Reference Include="igt.nunit.extensions">
+      <HintPath>.\igt.nunit.extensions.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.aCloudAnalyticsApi, Version=1.0.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\aCloudAnalyticsApi.1.0.5\lib\IGT.PA.aCloudAnalyticsApi.dll</HintPath>
+    <Reference Include="IGT.PA.aCloudAnalyticsApi">
+      <HintPath>.\IGT.PA.aCloudAnalyticsApi.dll</HintPath>
     </Reference>
     <Reference Include="igt.pa.automation.gametest">
-      <HintPath>bin\Debug\dlls\igt.pa.automation.gametest.dll</HintPath>
+      <HintPath>.\igt.pa.automation.gametest.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.EgmManager.ClientLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\GamesAutomation\IGT.PA.EgmManager.ClientLib.dll</HintPath>
+    <Reference Include="igt.pa.egmmanager.clientlib">
+      <HintPath>.\igt.pa.egmmanager.clientlib.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.Common, Version=1.4.8809.28851, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClientsCore.1.0.181\lib\net\IGT.PA.Framework.Common.dll</HintPath>
+    <Reference Include="igt.pa.framework.common">
+      <HintPath>.\igt.pa.framework.common.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.EgmClients.Aurora, Version=1.0.8809.28851, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\IGT.PA.Framework.EgmClients.Aurora.dll</HintPath>
+    <Reference Include="IGT.PA.Framework.EgmClients.Aurora">
+      <HintPath>.\IGT.PA.Framework.EgmClients.Aurora.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.EgmClients.Avp, Version=1.3.8809.28851, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\IGT.PA.Framework.EgmClients.Avp.dll</HintPath>
+    <Reference Include="igt.pa.framework.egmclients.avp">
+      <HintPath>.\igt.pa.framework.egmclients.avp.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.EgmClients.Avp.UnitTests, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\IGT.PA.Framework.EgmClients.Avp.UnitTests.dll</HintPath>
+    <Reference Include="IGT.PA.Framework.EgmClients.Avp.UnitTests">
+      <HintPath>.\IGT.PA.Framework.EgmClients.Avp.UnitTests.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.EgmClients.Bronx, Version=1.3.8809.28851, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\IGT.PA.Framework.EgmClients.Bronx.dll</HintPath>
+    <Reference Include="IGT.PA.Framework.EgmClients.Bronx">
+      <HintPath>.\IGT.PA.Framework.EgmClients.Bronx.dll</HintPath>
     </Reference>
     <Reference Include="IGT.PA.Framework.EgmClients.Bronx.UnitTests, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\IGT.PA.Framework.EgmClients.Bronx.UnitTests.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.EgmClients.ETG, Version=1.0.8809.28851, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\IGT.PA.Framework.EgmClients.ETG.dll</HintPath>
+    <Reference Include="IGT.PA.Framework.EgmClients.ETG">
+      <HintPath>.\IGT.PA.Framework.EgmClients.ETG.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.EgmClients.Interfaces, Version=1.6.8809.28850, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClientsCore.1.0.181\lib\net\IGT.PA.Framework.EgmClients.Interfaces.dll</HintPath>
+    <Reference Include="igt.pa.framework.egmclients.interfaces">
+      <HintPath>.\igt.pa.framework.egmclients.interfaces.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.EgmClients.Sas, Version=1.7.8809.28850, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\IGT.PA.Framework.EgmClients.Sas.dll</HintPath>
+    <Reference Include="igt.pa.framework.egmclients.sas">
+      <HintPath>.\igt.pa.framework.egmclients.sas.dll</HintPath>
     </Reference>
     <Reference Include="IGT.PA.Framework.EgmClients.Sas.UnitTests, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -154,9 +147,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\GamesAutomation\IGT.PA.Framework.Extensions.dll</HintPath>
     </Reference>
-    <Reference Include="IGT.PA.Framework.GameUtilities, Version=1.4.5578.14155, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\GamesAutomation\IGT.PA.Framework.GameUtilities.dll</HintPath>
+    <Reference Include="igt.pa.framework.gameutilities">
+      <HintPath>.\igt.pa.framework.gameutilities.dll</HintPath>
     </Reference>
     <Reference Include="IGT.PA.Framework.NetworkFileTransfer, Version=1.0.0.0, Culture=neutral, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
@@ -173,39 +165,39 @@
     <Reference Include="Ionic.Zip">
       <HintPath>bin\Debug\dlls\Ionic.Zip.dll</HintPath>
     </Reference>
-    <Reference Include="Log, Version=1.0.8493.24285, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\Log.dll</HintPath>
-    </Reference>
-    <Reference Include="log4net, Version=2.0.14.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
-      <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\log4net.dll</HintPath>
-    </Reference>
-    <Reference Include="matrixlink, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\Misc\matrixlink.dll</HintPath>
-    </Reference>
-    <Reference Include="MatrixLink2, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="log, Version=1.0.4607.28737, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\Misc\MatrixLink2.dll</HintPath>
+      <HintPath>.\log.dll</HintPath>
     </Reference>
-    <Reference Include="matrixlinkservice, Version=1.0.0.1, Culture=neutral, PublicKeyToken=cedf4e162c71166b, processorArchitecture=MSIL">
+    <Reference Include="log4net">
+      <HintPath>.\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="MatrixLink, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\Misc\matrixlinkservice.dll</HintPath>
+      <HintPath>.\MatrixLink.dll</HintPath>
+    </Reference>
+    <Reference Include="MatrixLink2">
+      <HintPath>.\MatrixLink2.dll</HintPath>
+    </Reference>
+    <Reference Include="MatrixLinkService, Version=1.0.0.1, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\MatrixLinkService.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="newtonsoft.json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\EgmClients.1.0.181\lib\net\newtonsoft.json.dll</HintPath>
     </Reference>
-    <Reference Include="Nimbus, Version=1.0.6096.20957, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Debug\Nimbus.dll</HintPath>
+    <Reference Include="Nimbus">
+      <HintPath>.\Nimbus.dll</HintPath>
     </Reference>
     <Reference Include="NimbusIOProbe">
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\NimbusIOProbe.dll</HintPath>
     </Reference>
-    <Reference Include="nunit.core, Version=2.6.2.12296, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
-      <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\nunit.core.dll</HintPath>
+    <Reference Include="nunit.core">
+      <HintPath>.\nunit.core.dll</HintPath>
     </Reference>
-    <Reference Include="nunit.core.interfaces, Version=2.6.2.12296, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
-      <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\nunit.core.interfaces.dll</HintPath>
+    <Reference Include="nunit.core.interfaces">
+      <HintPath>.\nunit.core.interfaces.dll</HintPath>
     </Reference>
     <Reference Include="nunit.framework, Version=2.6.2.12296, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
       <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\nunit.framework.dll</HintPath>
@@ -222,8 +214,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\NUnit.VisualStudio.TestAdapter.dll</HintPath>
     </Reference>
-    <Reference Include="Performance, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\Performance.dll</HintPath>
+    <Reference Include="Performance">
+      <HintPath>.\Performance.dll</HintPath>
     </Reference>
     <Reference Include="Rhino.Mocks, Version=3.6.0.0, Culture=neutral, PublicKeyToken=0b3305902db7183f, processorArchitecture=MSIL">
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\Rhino.Mocks.dll</HintPath>
@@ -232,13 +224,15 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\PATALib-Integration.0.0.103\lib\net\EgmClients\SocketIOClient.dll</HintPath>
     </Reference>
-    <Reference Include="SuperSocket.ClientEngine, Version=0.9.0.0, Culture=neutral, PublicKeyToken=ee9af13f57f00acc, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\SuperSocket.ClientEngine.dll</HintPath>
+    <Reference Include="SuperSocket.ClientEngine">
+      <HintPath>.\SuperSocket.ClientEngine.dll</HintPath>
     </Reference>
-    <Reference Include="SupportInterfaces, Version=1.0.5956.25216, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\FrameworkComponents.2.0.11\lib\net\SupportInterfaces.dll</HintPath>
+    <Reference Include="supportinterfaces, Version=1.0.4607.28737, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\supportinterfaces.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
@@ -254,14 +248,15 @@
     <Reference Include="System.Web.Services" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
-    <Reference Include="UTPAPI, Version=1.0.7220.23017, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\UTPAPI.0.1.59\lib\UTPAPI.dll</HintPath>
+    <Reference Include="UTPAPI">
+      <HintPath>.\UTPAPI.dll</HintPath>
     </Reference>
-    <Reference Include="WebSocket4Net, Version=0.15.1.10, Culture=neutral, PublicKeyToken=eb4e154b696bf72a, processorArchitecture=MSIL">
-      <HintPath>..\packages\EgmClients.1.0.181\lib\net\WebSocket4Net.dll</HintPath>
+    <Reference Include="WebSocket4Net, Version=0.8.0.0, Culture=neutral, PublicKeyToken=eb4e154b696bf72a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\WebSocket4Net.dll</HintPath>
     </Reference>
-    <Reference Include="WebSocketLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\UTPAPI.0.1.59\lib\WebSocketLib.dll</HintPath>
+    <Reference Include="WebSocketLib">
+      <HintPath>.\WebSocketLib.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
